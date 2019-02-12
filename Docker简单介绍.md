@@ -1,4 +1,4 @@
-从2013年Docker诞生到现在，Docker的热度一直没有衰减，并且有越来越多的公司将Docker应用于自己的业务中，尤其是使用了微服务架构的公司，Docker+微服务基本上是标配了，有必要对Docker进行一下学习了解了。
+&emsp;&emsp;从2013年Docker诞生到现在，Docker的热度一直没有衰减，并且有越来越多的公司将Docker应用于自己的业务中，尤其是使用了微服务架构的公司，Docker+微服务基本上是标配了，有必要对Docker进行一下学习了解了。
 1. Docker是一个应用容器平台，Docker将应用程序与该程序的依赖，打包在一个文件里面，运行该文件，会产生一个虚拟容器，程序在这个容器里运行，就像在真实的物理机上运行一样。
 2. Docker的优势主要是启动速度快、需要的资源少、更轻量级。对比于传统虚拟机特性的优势如下图：
 ![](https://yeasy.gitbooks.io/docker_practice/introduction/_images/virtualization.png)
