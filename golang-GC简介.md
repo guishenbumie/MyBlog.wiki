@@ -11,12 +11,15 @@
 |分代收集|将内存分为新生代、老年代、永久代，不同代使用不同的收集算法，新生代使用复制算法，另外两个使用标记清除或整理算法|提升了扫描的效率，stop the world时间大大缩短||
 |三色标记|后面说|||
 
-&emsp;&emsp;php使用引用计数算法，java使用分代收集。golang在1.3之前使用基础的标记清除算法，stop the world是秒级别的，可怕；在1.3时分离了标记和清除操作，标记阶段stop the world，清除阶段并发执行，stop the world时间减少了超过50%，但还是比较慢；在1.4时增加了write barrier，
-
-
-
-
-
-
+&emsp;&emsp;php使用引用计数算法，java使用分代收集。golang在1.3之前使用基础的标记清除算法，stop the world是秒级别的，可怕；在1.3时分离了标记和清除操作，标记阶段stop the world，清除阶段并发执行，stop the world时间减少了超过50%，但还是比较慢；在1.4时增加了write barrier；从1.5开始，使用非分代的、非移动的、并发的、三色的标记清除垃圾收集器，三色标记算法示意图：
 
 ![](https://github.com/guishenbumie/img/blob/master/wiki/ssbj.gif)
+
+&emsp;&emsp;三色标记法是传统标记整理算法的一个改进，它是一个并发的GC算法：
+
+1. 先创建三个集合：白、灰、黑，将所有对象放入白色集合中。
+2. stop the world，从根节点开始遍历所有对象，这里并不递归遍历，把遍历到的对象从白色集合放入灰色集合。这里会开启多个并发的goroutine进行遍历操作。
+3. start the world，遍历灰色集合，将灰色对象引用的对象从白色集合放入灰色集合，之后将此灰色对象放入黑色集合。
+4. 重复3直到灰色中无任何对象。
+5. 再次stop the world，通过write-barrier（写屏障）检测对象有变化，重复以上操作。
+6. 收集所有白色对象。
