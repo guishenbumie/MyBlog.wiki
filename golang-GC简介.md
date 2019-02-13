@@ -13,13 +13,23 @@
 
 &emsp;&emsp;php使用引用计数算法，java使用分代收集。golang在1.3之前使用基础的标记清除算法，stop the world是秒级别的，可怕；在1.3时分离了标记和清除操作，标记阶段stop the world，清除阶段并发执行，stop the world时间减少了超过50%，但还是比较慢；在1.4时增加了write barrier；从1.5开始，使用非分代的、非移动的、并发的、三色的标记清除垃圾收集器，三色标记算法示意图：
 
-![](https://github.com/guishenbumie/img/blob/master/wiki/ssbj.gif)
+&emsp;&emsp;![](https://github.com/guishenbumie/img/blob/master/wiki/ssbj.gif)
 
 &emsp;&emsp;三色标记法是传统标记整理算法的一个改进，它是一个并发的GC算法：
 
 1. 先创建三个集合：白、灰、黑，将所有对象放入白色集合中。
-2. stop the world，从根节点开始遍历所有对象，这里并不递归遍历，把遍历到的对象从白色集合放入灰色集合。这里会开启多个并发的goroutine进行遍历操作。
+2. stop the world，从根节点开始遍历所有对象，这里通过gc-work队列实现非递归遍历，把遍历到的对象从白色集合放入灰色集合。这里会开启多个并发的goroutine进行遍历操作。
 3. start the world，遍历灰色集合，将灰色对象引用的对象从白色集合放入灰色集合，之后将此灰色对象放入黑色集合。
 4. 重复3直到灰色中无任何对象。
 5. 再次stop the world，通过write-barrier（写屏障）检测对象有变化，重复以上操作。
 6. 收集所有白色对象。
+
+&emsp;&emsp;有两点说明，关于gc-work和write-barrier：
+
+1. gc-work：在并发标记阶段，通过队列实现非递归的遍历可达的节点，第一次标记会将所有root区的指针入队，每一个goroutine会从队列中取出节点进行遍历处理，节点出队就是黑色，扫描该节点所有子节点，若子节点的类型是指针并且没有被标记则该子节点入队，当队列为空时结束。
+
+2. write-barrier：因为时并发处理，所有会有一个问题，当从A这个GC root找到引用对象B时，B变灰A变黑。这时用户goroutine执行把A到B的引用改成了A到C的引用，同时B不再引用C。然后GC goroutine又执行，发现B没有引用对象，B变黑。而这时由于A已经变黑完成了扫描，C将当做白色不可达对象被清除。
+
+&emsp;&emsp;![](https://github.com/guishenbumie/img/blob/master/wiki/write-barrier.png)
+
+&emsp;&emsp;所以引入了写屏障，当发现A已经标记为黑色了，若A又引用C，那么把C变灰入队。
