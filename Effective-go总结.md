@@ -1,3 +1,5 @@
+1. defer
+
 &emsp;&emsp;go中有一个defer语句，这个语句相对于C、C++、java来说比较特殊。
 
 &emsp;&emsp;defer语句表示延期执行，用来调度一个函数调用，使其在执行defer的函数即将返回之前才被执行，典型的使用场景是对于锁的释放或者关闭文件，可以防止写函数的过程中写到后面忘记释放锁或者关闭文件。
@@ -48,6 +50,8 @@ leaving: a
 leaving: b
 ```
 
+2. new
+
 &emsp;&emsp;new，这是一个用来分配内存的内建函数，但是不像在其它语言中，它并不初始化内存，只是将其置零，有时候零值并不够好，需要一个初始化构造器。
 ```
 func NewFile(fd int, name string) *File {
@@ -72,3 +76,22 @@ func NewFile(fd int, name string) *File {
 }
 ```
 
+3. make
+
+&emsp;&emsp;内建函数make(T,args)与new(T)的用途不一样。它只用来创建slice，map和channel，并且返回一个初始化的(而不是置零)，类型为T的值（而不是*T）。之所以有所不同，是因为这三个类型的背后是象征着，对使用前必须初始化的数据结构的引用。
+
+4. 类型断言
+&emsp;&emsp;类型断言接受一个接口值，从中抽取出显式指定类型的值：
+```
+var value interface{}
+str := value.(string)
+```
+&emsp;&emsp;不过，如果该值不包含一个字符串，则程序会产生一个运行时错误。为了避免这样，可以使用“comma, ok”的习惯用法来安全地测试值是否为一个字符串：
+```
+str, ok := value.(string)
+if ok {
+    fmt.Printf("string value is: %q\n", str)
+} else {
+    fmt.Printf("value is not a string\n")
+}
+```
