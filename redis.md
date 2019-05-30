@@ -10,3 +10,14 @@
 |img|![pipeline](https://github.com/guishenbumie/img/blob/master/wiki/pipeline.png)|![mget](https://github.com/guishenbumie/img/blob/master/wiki/mget.png)|
 
 建议：利用pipeline代替mget，且控制一次请求的命令数量（建议50以内）
+
+3. redis几点建议：
+* redis是异步单线程模型，如果有耗时长的命令可能会阻塞整个redis服务，在使用redis命令前要检查命令的时间复杂度，并且不要有大key，key不要超过10KB。
+* redis不支持容量大的集群，如果需要容量大的可以考虑hbase。
+* 控制key的生命周期，不要把redis当作垃圾桶。
+* 打散过期时间，防止key的集中过期。
+* 线上禁止keys/flushall等命令，会长时间阻塞服务。
+* 尽量对一个key的请求的QPS降到1K一下，避免热key，可以通过拆热key实现。
+* 
+
+4. 
