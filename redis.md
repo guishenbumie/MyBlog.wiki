@@ -53,8 +53,6 @@ zrangebyscore test_rank 2 4
 zrem test_rank aa bb
 ```
 
-zrangebyscore
-
 * 分布式锁
 
 setnx
