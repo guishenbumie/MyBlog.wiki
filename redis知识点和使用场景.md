@@ -55,18 +55,51 @@ zrem test_rank aa bb
 
 * 分布式锁
 
-setnx
+利用redis单线程的特点，使用setnx命令，它和set的区别就是只有key不存在才set，并返回1，否则返回0
+
+```
+//上锁
+while lock != 1
+    lock = redis_client.setnx(lock_key, value)//有的redis客户端可以设置过期时间，但是原生的并不能设置过期时间，这个因该内部用了些策略
+
+//业务
+doing()
+
+//解锁
+redis_client.delete(lock_key)
+```
+这里只是简单的伪代码，真正使用场景要考虑更多
 
 * 延时操作
 
 * 分页、模糊搜索
 
 zrangebylex
+```
+redis> ZADD myzset 0 a 0 b 0 c 0 d 0 e 0 f 0 g
+(integer) 7
+
+redis> ZRANGEBYLEX myzset - [c
+1) "a"
+2) "b"
+3) "c"
+
+redis> ZRANGEBYLEX myzset - (c
+1) "a"
+2) "b"
+
+redis> ZRANGEBYLEX myzset [aaa (g
+1) "b"
+2) "c"
+3) "d"
+4) "e"
+5) "f"
+```
 
 * 好友关系存储
 
 利用set结构，可以对两个人的set的值做交集获得共同好友，做并集获得所有好友等
 
-* 队列
+* 最新消息
 
-list push和list pop
+使用redis的lpush命令，在队列的头插入元素，可以按照时间降序对消息队列进行管理
