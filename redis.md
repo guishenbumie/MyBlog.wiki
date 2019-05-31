@@ -34,6 +34,25 @@ incrby命令可以实现原子性递增，可以运用于高并发的秒杀活�
 
 * 排行榜
 
+关系型数据库对于排行榜的处理是一个薄弱点，但是redis的sorted set可以比较好的解决
+```
+//向有序集合中添加元素，并可以设置权重
+zadd test_rank aa 3
+zadd test_rank bb 2
+zadd test_rank cc 4
+zadd test_rank dd 1
+
+//获取指定范围的元素集合，且是排好序的
+zrangebyscore test_rank 2 4
+>>>bb
+   aa
+   cc
+
+
+//删除元素
+zrem test_rank aa bb
+```
+
 zrangebyscore
 
 * 分布式锁
