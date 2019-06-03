@@ -1,5 +1,7 @@
 1. redis cluster数据分布基于哈希槽，每个集群有16384个槽，每个key通过CRC16校验后对16384取模来决定放置哪个槽。
 
+* [redis cluster分区实现原理](https://www.cnblogs.com/CoreXin/articles/5688019.html)
+
 2. pipeline和mget的区别
 
 ||pipeline|mget|
