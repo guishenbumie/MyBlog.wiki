@@ -30,10 +30,14 @@
 
 ## 其他
 
-* [消息队列]
-    * [分布式消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
-    * [分布式事务](https://github.com/guishenbumie/MyBlog/wiki/分布式事务)
-    * [Docker简单介绍](https://github.com/guishenbumie/MyBlog/wiki/Docker简单介绍)
+* [消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
+    * [NSQ](https://github.com/guishenbumie/MyBlog/wiki/NSQ)
+    * [Kafka](https://github.com/guishenbumie/MyBlog/wiki/Kafka)
+* [RPC]
     * [RPC和HTTP协议](https://github.com/guishenbumie/MyBlog/wiki/RPC和HTTP协议)
     * [RPC框架之Protobuf](https://github.com/guishenbumie/MyBlog/wiki/RPC框架之Protobuf)
     * [RPC框架之Thrift](https://github.com/guishenbumie/MyBlog/wiki/RPC框架之Thrift)
+* [其他]
+    * [分布式事务](https://github.com/guishenbumie/MyBlog/wiki/分布式事务)
+    * [Docker简单介绍](https://github.com/guishenbumie/MyBlog/wiki/Docker简单介绍)
+    
