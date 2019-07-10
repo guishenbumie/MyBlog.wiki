@@ -27,3 +27,11 @@
 ### 6. Consumer Group
 
 &emsp;&emsp;消息的消费群组，每个consumer属于一个特定的消费群组，不指定的话属于默认的的消费群组，这是Kafka实现消息的广播和单播的手段。
+
+## 生产和消费
+
+&emsp;&emsp;多个生产者将数据发送到Kafka中，Kafka将他们顺序存储，为了增加可伸缩性，Kafka将一个topic分成了多个partition，写入topic的消息会被平均分配到其中一个partition中，会为消息保存一个partition中一个唯一的id，就是偏移量offset。当存储或者性能不足时可通过增加partition实现横向扩展。Kafka会保留所有的消息，直到消息的保留时间（例如设置保留2天）结束。这样消费者可以自由决定如何读取消息，例如读取更早的消息，重新消费等。
+
+&emsp;&emsp;消费者消费时是按照partition进行的，Kafka会保证一个消费者收到的消息中，来自同一个Partition的所有消息是有序的，而来自不 Partition的消息则不保证有序。Kafka会为每个Group保存一个偏移量，记录消费的位置。每个Group可以包含多个消费者，它们共同消费这个Topic。对于一个Consumer Group，一个Partition只能由Group中的一个消费者消费 。具体哪个消费者监听哪个Partition是由Kafka分配的。算法可以指定为Range或RoundRobin。
+
+[安装参考](https://juejin.im/post/5a67f7e7f265da3e3c6c4f8b)
