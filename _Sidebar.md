@@ -24,7 +24,7 @@
     * [redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
 
 ## 工具
-
+* mac
 * git
     * [git](https://github.com/guishenbumie/MyBlog/wiki/git)
 
