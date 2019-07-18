@@ -26,6 +26,7 @@
 ## 工具
 * mac
 * git
+    * [git简介](https://github.com/guishenbumie/MyBlog/wiki/git简介)
     * [git](https://github.com/guishenbumie/MyBlog/wiki/git)
 
 ## 其他
