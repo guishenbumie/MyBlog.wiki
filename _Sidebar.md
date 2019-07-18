@@ -19,15 +19,16 @@
 
 ## 数据库
 
-* mysql
-* redis
-    * [redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
+* MySQL
+    * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL使用建议)
+* Redis
+    * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
 
 ## 工具
-* mac
-* git
-    * [git简介](https://github.com/guishenbumie/MyBlog/wiki/git简介)
-    * [git](https://github.com/guishenbumie/MyBlog/wiki/git)
+* Mac
+* Git
+    * [Git简介](https://github.com/guishenbumie/MyBlog/wiki/git简介)
+    * [Git](https://github.com/guishenbumie/MyBlog/wiki/git)
 
 ## 其他
 
