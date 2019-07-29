@@ -1,6 +1,6 @@
-## redis中的事务基本用法
+### redis中的事务基本用法
 
-&emsp;&emsp;MULTI、EXEC、DISCARD和WATCH是redis事务的基础。
+&emsp;&emsp;MULTI、EXEC、DISCARD和WATCH是redis事务的基础:
 1. MULTI用于开启一个事务，并且总是返回ok。执行后，客户端可以继续向redis服务端发送任意多条命令，这些命令不会立即执行，会放入到一个队列中，所有传入的命令都会返回一个为QUEUED的状态回复。
 2. EXEC用于执行一个事务，当该命令被调用时，事务的队列中的命令才会被执行。返回值是一个数组，其中的元素都是执行事务中的命令产生的返回值，顺序和发送的顺序一样。
 3. DISCARD用于清空队列，并且放弃事务。
