@@ -19,7 +19,17 @@
 
 ### redis中的悲观锁和乐观锁
 
-&emsp;&emsp;悲观锁使用lockey实现，
+&emsp;&emsp;悲观锁使用SETNX实现：
+
+```
+lock = SETNX lock_key true //没有设置过期时间
+
+或者
+
+lock = SET lock_key true EX 60 XX //只有当lock_key不存在时才set，并且过期时间是60s
+```
+
+&emsp;&emsp;lock_key的值set成功即成功获取了锁，循环执行这段代码，只有获得锁之后才进行后面的操作，后面的操作完成后DEL键lock_key。
 
 &emsp;&emsp;乐观锁使用WATCH命令实现，被WATCH的键会被监视，如果其中有一个被监视的键在EXEC执行前被修改，那么整个事务都会取消。使用WATCH监视了一个带有过期时间的键，即使这个键过期了，事务仍可以正常的执行，WATCH命令可以被调用多次，对键的监视从WATCH执行之后开始生效，直到调用EXEC为止。使用WATCH实现CAS这种乐观锁行为：
 
