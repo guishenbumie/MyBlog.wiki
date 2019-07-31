@@ -23,6 +23,7 @@
     * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL使用建议)
 * Redis
     * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
+    * [Redis事务](https://github.com/guishenbumie/MyBlog/wiki/Redis事务)
 
 ## 工具
 * Mac
