@@ -156,5 +156,49 @@ func main() {
 2.3.2 切片的append
 
 ```
+func modify(v []int) {
+	fmt.Printf("%p\n", &v)//0xc00008c060
+	fmt.Printf("%p\n", v)//0xc00008e000
+	v = append(v, 3)
+	fmt.Printf("%p\n", &v)//0xc00008c060
+	fmt.Printf("%p\n", v)//0xc00007c020
+}
+
+func main() {
+	i := []int{
+		1,
+		2,
+	}
+	fmt.Printf("%p\n", &i)//0xc00008c020
+	fmt.Printf("%p\n", i)//0xc00008e000
+	modify(i)
+	fmt.Printf("%p\n", &i)//0xc00008c020
+	fmt.Printf("%p\n", i)//0xc00008e000
+	fmt.Println(i)//[1 2]
+}
+```
+&emsp;&emsp;切片虽然是引用传递，但是对于append操作是将方法中的切片的指针地址赋值成新的地址，已经不再指向原来的地址了，因此append的操作不会对原切片产生影响。
 
 ```
+func modify(v *[]int) {
+	fmt.Printf("%p\n", &v)//0xc00007a020
+	fmt.Printf("%p\n", v)//0xc000084020
+	*v = append(*v, 3)
+	fmt.Printf("%p\n", &v)//0xc00007a020
+	fmt.Printf("%p\n", v)//0xc000084020
+}
+
+func main() {
+	i := []int{
+		1,
+		2,
+	}
+	fmt.Printf("%p\n", &i)//0xc000084020
+	fmt.Printf("%p\n", i)//0xc000070010
+	modify(&i)
+	fmt.Printf("%p\n", &i)//0xc000084020
+	fmt.Printf("%p\n", i)//0xc000078020
+	fmt.Println(i)//[1 2 3]
+}
+```
+&emsp;&emsp;方法中对切片要进行append操作时，传入i变量的本身的地址，append操作时append的是i指向的地址，i本身的地址没有变化，这样方法外的原变量也修改成功了。
