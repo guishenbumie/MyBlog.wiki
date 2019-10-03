@@ -26,7 +26,7 @@
 
 ### 6. Consumer Group
 
-&emsp;&emsp;消息的消费群组，每个消费者属于一个特定的Consumer Group，不指定的话属于默认的的Consumer Group，这是Kafka实现消息的广播和单播的手段。一个Topic可以有多个Consumer Group。Topic的消息会复制（不是真的复制，是概念上的）到所有的Consumer Group，但每个 Consumer Group只会把消息发给该Consumer Group中的一个消费者。如果要实现广播，只要每个消费者有一个独立的Consumer Group就可以了。如果要实现单播只要所有的消费者在同一个Consumer Group。用Consumer Group还可以将消费者进行自由的分组而不需要多次发送消息到不同的Topic。
+&emsp;&emsp;消息的消费群组，每个消费者属于一个特定的Consumer Group，不指定的话属于默认的Consumer Group，这是Kafka实现消息的广播和单播的手段。一个Topic可以有多个Consumer Group。Topic的消息会复制（不是真的复制，是概念上的）到所有的Consumer Group，但每个 Consumer Group只会把消息发给该Consumer Group中的一个消费者。如果要实现广播，只要每个消费者有一个独立的Consumer Group就可以了。如果要实现单播只要所有的消费者在同一个Consumer Group。用Consumer Group还可以将消费者进行自由的分组而不需要多次发送消息到不同的Topic。
 
 ## 生产和消费
 
