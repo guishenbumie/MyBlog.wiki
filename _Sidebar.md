@@ -37,6 +37,7 @@
 
 * [分布式消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
     * [NSQ](https://github.com/guishenbumie/MyBlog/wiki/NSQ)
+    * [NSQ示例代码](https://github.com/guishenbumie/MyBlog/wiki/NSQ示例)
     * [Kafka](https://github.com/guishenbumie/MyBlog/wiki/Kafka)
 * RPC
     * [RPC和HTTP协议](https://github.com/guishenbumie/MyBlog/wiki/RPC和HTTP协议)
