@@ -1,3 +1,9 @@
+步骤：
+
+1. 先启动`nsqlookupd`，默认占用4161(http的)和4160（tcp的）两个端口，可以使用-http-address和-tcp-address可以修改。
+2. 再启动`nsqd --lookupd-tcp-address=127.0.0.1:4160 -broadcast-address=127.0.0.1 -tcp-address=127.0.0.1:4150 -http-address=0.0.0.0:4151 -data-path=/tmp/nsqdata1`，-lookupd-tcp-address为nsqlookupq的ip和tcp的端口号，-broadcast-address这个ip会注册到nsqlookupq上，-data-path为消息持久化的位置。
+3. 接着启动`nsqadmin --lookupd-http-address=127.0.0.1:4161`，admin通过http请求来查询相关信息。
+
 生产者示例代码：
 
 ```
