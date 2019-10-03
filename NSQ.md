@@ -7,6 +7,7 @@
 3. 使用http或tcp方式都可以发送消息。
 4. nsq节点相对独立，各节点没有复制或者集群的关系。
 5. topic的长度有限制，消息体的大小也有限制。
+6. nsq只能保证消息的“at least once”，至于“exactly once”需要业务去配合实现，例如通过messageId来判断消息是否被消费过。
 
 ### 优点
 
@@ -26,12 +27,13 @@
 
 &emsp;&emsp;一个负责接收、排队、转发消息到客户端的守护进程。主要负责message的收发、队列的维护。nsqd会默认监听一个tcp端口(4150)和一个http端口(4151)以及一个可选的https端口。
 
-* topic可以理解为人为定义的一种消息类型，当程序第一次发布带有topic的消息时，如果topic不存在，则会在nsqd中创建
+* topic可以理解为人为定义的一种消息类型，当程序第一次发布带有topic的消息时，如果topic不存在，则会在nsqd中创建。生产者和topic是一一对应的关系。
 * 对订阅了同一个topic，同一个channel的消费者使用负载均衡策略（不是轮询），channel组与消费者相关，可以看作是一个“队列”
 * 只要channel存在，即使没有该channel的消费者，也会将生产者的message缓存到队列中
 * 保证队列中的message至少会被消费一次，即使nsqd退出，也会将队列中的消息暂存磁盘上
 * 限定内存占用，能够配置nsqd中每个channel队列在内存中缓存的message数量，一旦超出，message将被缓存到磁盘中
 * topic，channel一旦建立，将会一直存在，要及时在管理台或者用代码清除无效的topic和channel，避免资源的浪费
+* 同一topic、同一channel下的多个消费者，不会消费到同一message，可以理解为多个消费者之间进行了负载均衡。同一topic、不同channel下的两个消费者，可以消费到一模一样的message，多个消费者之间相互独立，完全没有影响。
 
 ![官方图](https://image-static.segmentfault.com/338/325/3383256184-58ff49e3526a9_articlex)
 
@@ -64,6 +66,10 @@
 3. 消费者直连或者通过nsqlookupd会发现这些nsqd节点，包括节点的topic，并订阅各个nsqd的host信息。
 4. 生产者向nsqd发送一个带有topic和消息体的PUB的命令。topic会对消息进行copy，并多路发送到各个channel中，
 5. channel中的每条消息会被放到队列中，直到消息被消费掉；如果队列占用的内存超出限制，消息会被写到硬盘中。
+
+## NSQ的at least once
+
+&emsp;&emsp;当消息发送给消费者时，会将消息和消息的超时时间存储到优先级队列中，消费者收到该消息会回复FIN（处理成功）、REQ（消息处理失败，重新入队再次处理）、TOUCH（重置消息的timeout时间），如果消费者没有收到消息或者收到消息后没有进行任何回复，到了消息的超时时间，nsqd会将超时的消息重新入队，再次发送给客户端。
 
 [NSQ最简单实用范例](https://juejin.im/post/5bcd9c13e51d457aba5e74f5)
 
