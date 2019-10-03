@@ -67,6 +67,15 @@
 4. 生产者向nsqd发送一个带有topic和消息体的PUB的命令。topic会对消息进行copy，并多路发送到各个channel中，
 5. channel中的每条消息会被放到队列中，直到消息被消费掉；如果队列占用的内存超出限制，消息会被写到硬盘中。
 
+### memoryMsgChan和backendMsgChan
+&emsp;&emsp;memoryMsgChan是内存缓冲区，backendMsgChan是磁盘优先级队列。
+
+### 生产者
+&emsp;&emsp;生产者可通过http或者tcp方式向nsqd生产消息，但是需要执行topic。nsqd在接收生产者发送过来的消息时，会先将消息写入topic的内存缓冲区memoryMsgChan中。如果生产的过快或者消费的不及时，造成消息积压，当内存缓冲区满了的时候，生产者会通过backendMsgChan将数据直接写入到磁盘中。memoryMsgChan、backendMsgChan中的消息各自保有原有的先后顺序，但是他们两者间丢失了相互的先后顺序，所以nsqd本身是不保证消息的有序性的。
+
+### 消费者
+&emsp;&emsp;消费者通过tcp和nsqd建立连接，需要指定topic和channel订阅topic的消息进行消费，nsqd接收到消费者的SUB（订阅）请求后，会找到指定的topic下的channel，如果channel不存在会新建一个新的channel，并通过channel中的memoryMsgChan和backendMsgChan向消费者发送消息，消费者会优先消费memoryMsgChan中的消息，如果消费过快或者生产不及时导致memoryMsgChan中没有数据会直接消费backendMsgChan中的数据。
+
 ## NSQ的at least once
 
 &emsp;&emsp;当消息发送给消费者时，会将消息和消息的超时时间存储到优先级队列中，消费者收到该消息会回复FIN（处理成功）、REQ（消息处理失败，重新入队再次处理）、TOUCH（重置消息的timeout时间），如果消费者没有收到消息或者收到消息后没有进行任何回复，到了消息的超时时间，nsqd会将超时的消息重新入队，再次发送给客户端。
