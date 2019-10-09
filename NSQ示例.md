@@ -78,6 +78,8 @@ import (
 	"github.com/nsqio/go-nsq"
 )
 
+var consumer *nsq.Consumer
+
 type MyConsumer struct{}
 
 //处理消息
@@ -87,19 +89,21 @@ func (*MyConsumer) HandleMessage(msg *nsq.Message) error {
 }
 
 //初始化消费者
-func InitConsume(topic, channel, addr string) {
+func InitConsumer(topic, channel, addr string) {
 	conf := nsq.NewConfig()
 	conf.LookupdPollInterval = time.Second //重连时间
-	cons, err := nsq.NewConsumer(topic, channel, conf)
+	var err error
+	consumer, err = nsq.NewConsumer(topic, channel, conf)
 	if err != nil {
 		panic(err)
 	}
-	cons.AddHandler(&MyConsumer{})
+	consumer.AddHandler(&MyConsumer{})
 
 	//建立和nsqlookupd的连接
-	if err := cons.ConnectToNSQLookupd(addr); err != nil {
+	if err := consumer.ConnectToNSQLookupd(addr); err != nil {
 		panic(err)
 	}
+	fmt.Println("init consumer success")
 
 	////建立和多个nsqlookupd的连接
 	//if err := cons.ConnectToNSQLookupds([]string{"127.0.0.1:4150", "127.0.0.1:4152"}); err != nil {
@@ -117,8 +121,16 @@ func InitConsume(topic, channel, addr string) {
 	//}
 }
 
+func StopConsumer() {
+	consumer.Stop()
+	fmt.Println("stop consumer success")
+}
+
 func main() {
-	InitConsume("test", "test-channel", "127.0.0.1:4161")
+	InitConsumer("test", "test-channel", "127.0.0.1:4161")
+
+	defer StopConsumer()
+
 	for {
 		time.Sleep(time.Second * 10)
 	}
