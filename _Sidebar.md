@@ -39,6 +39,7 @@
     * [NSQ](https://github.com/guishenbumie/MyBlog/wiki/NSQ)
     * [NSQ示例代码](https://github.com/guishenbumie/MyBlog/wiki/NSQ示例)
     * [Kafka](https://github.com/guishenbumie/MyBlog/wiki/Kafka)
+    * [Kafka示例代码](https://github.com/guishenbumie/MyBlog/wiki/Kafka示例代码)
 * RPC
     * [RPC和HTTP协议](https://github.com/guishenbumie/MyBlog/wiki/RPC和HTTP协议)
     * [RPC框架之Protobuf](https://github.com/guishenbumie/MyBlog/wiki/RPC框架之Protobuf)
