@@ -16,6 +16,28 @@ for i := 0; i < 5; i++ {
 
 还例如：
 ```
+i := 1
+defer fmt.Printf("a %v\n", i)
+
+i++
+
+defer func() {
+	fmt.Printf("b %v\n", i)
+}()
+
+i++
+
+fmt.Printf("c %v\n", i)
+```
+输出：
+```
+c 3
+b 3
+a 1
+```
+
+还例如：
+```
 func trace(s string) string {
     fmt.Println("entering:", s)
     return s
