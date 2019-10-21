@@ -38,6 +38,11 @@
 
 &emsp;&emsp;对于消息的消费，Kafka使用PULL模型，PULL模型可能造成消费者在没有消息的情况下盲等，这种情况下可以通过long polling机制缓解，而对于几乎每时每刻都有消息传递的流式系统，这种影响可以忽略。
 
+## 关于at most once、at least once 和 exactly once
+
+1. at most once：消息可能会丢失但绝不重复传输
+2. at least once：
+
 [安装参考](https://juejin.im/post/5a67f7e7f265da3e3c6c4f8b)
 
 [Kafka消息队列](https://www.cnblogs.com/bbgasj/p/4176915.html)
