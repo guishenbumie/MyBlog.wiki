@@ -20,6 +20,7 @@
 * 打散过期时间，防止key的集中过期。
 * 线上禁止keys/flushall等命令，会长时间阻塞服务。
 * 尽量对一个key的请求的QPS降到1K一下，避免热key，可以通过拆热key实现。
+* 使用scan替换keys，[关于scan的参考文章](http://doc.redisfans.com/key/scan.html)
 
 4. 使用场景：
 * 热点数据的缓存
