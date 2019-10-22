@@ -22,7 +22,7 @@
 ## 数据库
 
 * MySQL
-    * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL使用建议)
+    * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL%E6%B3%A8%E6%84%8F%E7%82%B9)
 * Redis
     * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
     * [Redis事务](https://github.com/guishenbumie/MyBlog/wiki/Redis事务)
