@@ -8,6 +8,7 @@
     * [Golang百万级并发演变](https://github.com/guishenbumie/MyBlog/wiki/Golang百万级并发演变)
     * [Golang编译和部署](https://github.com/guishenbumie/MyBlog/wiki/Golang编译和部署)
     * [Golang的值传递和引用传递](https://github.com/guishenbumie/MyBlog/wiki/Golang的值传递和引用传递)
+    * [Golang的Rpc调用](https://github.com/guishenbumie/MyBlog/wiki/Golang的Rpc调用)
     * [Golang单元测试](https://github.com/guishenbumie/MyBlog/wiki/Golang单元测试)
 * 三方框架
     * [Gin框架](https://github.com/guishenbumie/MyBlog/wiki/Gin框架)
