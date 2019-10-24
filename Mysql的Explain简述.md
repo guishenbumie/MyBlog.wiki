@@ -12,7 +12,7 @@ mysql> EXPLAIN SELECT * FROM users WHERE user_id = "12138";
 
 ### id
 
-&emsp;&emsp;sql的执行顺序，如果是子查询id会递增，id越大优先级越高。
+&emsp;&emsp;sql的执行顺序，如果是子查询id会递增，id越大优先级越高。同样id大小，按列出的顺序从上到下执行。
 
 ### select_type
 
