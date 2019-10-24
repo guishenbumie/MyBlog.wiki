@@ -1,0 +1,159 @@
+&emsp;&emsp;go语言的rpc包是net/rpc，定义rpc接口时有两个参数，请求参数和返回参数，返回参数时指针类型，并且两个参数都要支持可序列化。
+
+## rpc基本用法
+
+### 服务端实现
+
+```
+type TryService struct {}
+
+//rpc的Try接口，两个参数，请求和返回值，返回值是指针类型
+func (m *TryService) Try(req string, resp *string) error {
+	*resp = fmt.Sprintf("server receive req=%s", req)
+	fmt.Printf("req=%s", req)
+	return nil
+}
+
+
+func main() {
+	//注册rpc服务
+	if err := rpc.RegisterName("TryService", new(TryService)); err != nil {
+		panic(err)
+	}
+
+	//对指定端口号进行监听
+	listener, err := net.Listen("tcp", ":1388")
+	if err != nil {
+		panic(err)
+	}
+
+	for {
+		//建立连接
+		conn, err := listener.Accept()
+		if err != nil {
+			panic(err)
+		}
+
+		//接受请求
+		rpc.ServeConn(conn)
+	}
+
+}
+```
+
+### 客户端实现
+
+```
+import (
+	"fmt"
+	"net/rpc"
+)
+
+func main() {
+	//和服务端建立tcp连接
+	client, err := rpc.Dial("tcp", "localhost:1388")
+	if err != nil {
+		panic(err)
+	}
+
+	//调用rpc服务的Try接口
+	var resp string
+	if err := client.Call("TryService.Try", "xixihaha", &resp); err != nil {
+		panic(err)
+	}
+	fmt.Println(resp)
+}
+```
+
+## 升级rpc，json格式
+
+&emsp;&emsp;上面的方式是使用go默认的gob编码，其他语言想调用需要做复杂的处理使之支持go的gob编码，使用net/rpc/jsonrpc实现json编解码，实现跨语言
+
+### 服务端实现
+
+```
+import (
+	"fmt"
+	"net"
+	"net/rpc"
+	"net/rpc/jsonrpc"
+)
+
+type TryService struct {}
+
+//rpc的Try接口，两个参数，请求和返回值，返回值是指针类型
+func (m *TryService) Try(req string, resp *string) error {
+	*resp = fmt.Sprintf("server receive req=%s", req)
+	fmt.Printf("req=%s", req)
+	return nil
+}
+
+func main() {
+	//注册rpc服务
+	if err := rpc.RegisterName("TryService", new(TryService)); err != nil {
+		panic(err)
+	}
+
+	//对指定端口号进行监听
+	listener, err := net.Listen("tcp", ":1388")
+	if err != nil {
+		panic(err)
+	}
+
+	for {
+		//建立连接
+		conn, err := listener.Accept()
+		if err != nil {
+			panic(err)
+		}
+
+		//接受请求
+		go rpc.ServeCodec(jsonrpc.NewServerCodec(conn))
+	}
+}
+```
+
+&emsp;&emsp;可以直接在命令行敲下面命令，实现tcp客户端调用
+
+```
+➜  ~ nc localhost 1388
+{"method":"TryService.Try","params":["ddd"],"id":1}
+{"id":1,"result":"server receive req=ddd","error":null}
+```
+
+### 客户端实现
+
+```
+import (
+	"fmt"
+	"net"
+	"net/rpc"
+	"net/rpc/jsonrpc"
+)
+
+func main() {
+	//和服务端建立tcp连接
+	conn, err := net.Dial("tcp", "localhost:1388")
+	if err != nil {
+		panic(err)
+	}
+
+	client := rpc.NewClientWithCodec(jsonrpc.NewClientCodec(conn))
+
+	//调用rpc服务的Try接口
+	var resp string
+	if err := client.Call("TryService.Try", "xixihaha", &resp); err != nil {
+		panic(err)
+	}
+	fmt.Println(resp)
+}
+```
+
+&emsp;&emsp;可以在命令行输入下面指令开启一个服务端，因为这个就是一个纯接受的服务端，没有返回值，所以客户端收不到回复，但是服务端可以看到客户端的请求。
+
+```
+➜  ~ nc localhost 1388
+{"method":"TryService.Try","params":["xixihaha"],"id":0}
+```
+
+&emsp;&emsp;上面的客户端实现也可以请求服务端实现。
