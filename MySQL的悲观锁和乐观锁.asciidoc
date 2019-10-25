@@ -1,0 +1,38 @@
+## MySQL的悲观锁
+
+&emsp;&emsp;悲观锁即在事务开启时就拿到要操作数据的锁，直到事务结束才把锁释放，即使中间没有数据更新，对于高并发并且对于数据的准确性有很强的要求的场景（比如涉及到金钱、库存等操作），就可能考虑使用for update了。使用方式：
+
+```
+mysql> select * from users where user_id = 12138 for update;
+```
+
+&emsp;&emsp;for update只适用于InnoDB，并且必须在事务里使用，举个例子，现在有一个users表
+
+```
+CREATE TABLE `users` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '唯一主键',
+  `nickname` varchar(255) NOT NULL COMMENT '用户昵称',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建用户的时间',
+  `updata_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '数据更新的时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+```
+
+```
+//明确指定主键/索引，并且有此记录，行级锁
+select * from users where id = 1 for update;
+select * from users where id = 2 and nickname='小伙子' for update;
+
+//明确指定主键/索引，没有此记录，无锁
+select * from users where id=-1 for update;
+
+//表级锁不管是否查到数据，都会先锁表
+//无指定主键/索引，表级锁
+select * from users where nickname='小伙子';
+
+//主键/索引不明确，表级锁
+select * from users where id <> '3' for update;
+select * from users where id like '3' for update;
+```
+
+
