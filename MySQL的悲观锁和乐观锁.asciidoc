@@ -35,4 +35,15 @@ select * from users where id <> '3' for update;
 select * from users where id like '3' for update;
 ```
 
+## MySQL的乐观锁
 
+&emsp;&emsp;乐观锁认为数据一般情况下不会发生冲突，在数据进行提交更新时才会正式检测要更新的数据是否有冲突，如果发生了冲突返回错误，让使用者重试或者做其他操作，一般最常用的方式是使用version版本号，现有表结构中加入新的version字段，读数据的时候和要使用的数据一起读出，数据更新的时候对version+1，当提交更新操作的时候如果version和读取时候的一致则进行更新，否则认为期间有别人更改数据，不更新，返回给使用者：
+
+```
+//先查询，包括version
+select id, nickname, version from users where id=2;
+//比如select时的version=5，后面做更新操作
+update users set nickname='老伙子', version=6 where id=2 and version=5;
+```
+
+&emsp;&emsp;另一种实现乐观锁的方式是使用时间戳记录更新时间update_time，更新操作的时候更新update_time字段，同理，更新的时候检查update_time的值。
