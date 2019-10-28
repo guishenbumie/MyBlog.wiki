@@ -50,5 +50,6 @@
     * [RPC框架之Thrift](https://github.com/guishenbumie/MyBlog/wiki/RPC框架之Thrift)
 * 其他
     * [分布式事务](https://github.com/guishenbumie/MyBlog/wiki/分布式事务)
+    * [性能优化](https://github.com/guishenbumie/MyBlog/wiki/性能优化)
     * [Docker简单介绍](https://github.com/guishenbumie/MyBlog/wiki/Docker简单介绍)
     
