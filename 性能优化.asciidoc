@@ -18,4 +18,4 @@
 
 7. 预分配，对于go的slice，处理的时候如果一开始就知道长度或者大概知道长度就能定义一个基本差不多长度的slice，减少扩容的操作。
 
-8. 热key的优化，使用redis，如果是基本不变的value，比如配置或者app的云配置等信息，可以考虑加上内存层，先存内存，再redis，再mysql
+8. 热key的优化，使用redis，如果是基本不变的value，比如配置或者app的云配置等信息，可以考虑加上内存层，先存内存，再redis，再mysql。go中开源的内存管理的项目https://github.com/allegro/bigcache
