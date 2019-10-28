@@ -20,4 +20,4 @@
 
 8. 热key的优化，使用redis，如果是基本不变的value，比如配置或者app的云配置等信息，可以考虑加上内存层，先存内存，再redis，再mysql。
 
-9. 关于cache的删除策略，可参考redis定时删除+惰性删除，但是定时删除的策略要斟酌，因为定时删除是遍历整个或者部分对象，相当于是一次GC的STW了；另外，遍历cache的对像需要加锁，如果整个cache加一把锁，如果cache中的对象过多，持有锁的时间会很长，其他线程都得等着，可以使用分段锁管理cache。go中开源的cache管理的项目https://github.com/allegro/bigcache
+9. 关于cache的删除策略，可参考redis定期删除+惰性删除，但是定时删除的策略要斟酌，因为定时删除是遍历整个或者部分对象，相当于是一次GC的STW了；另外，遍历cache的对像需要加锁，如果整个cache加一把锁，如果cache中的对象过多，持有锁的时间会很长，其他线程都得等着，可以使用分段锁管理cache。go中开源的cache管理的项目https://github.com/allegro/bigcache
