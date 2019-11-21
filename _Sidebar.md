@@ -20,7 +20,7 @@
 
 ## Java
 
-## 算法
+* 算法
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
 ## 数据库
