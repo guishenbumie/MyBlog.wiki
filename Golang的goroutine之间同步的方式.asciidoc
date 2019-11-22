@@ -62,3 +62,36 @@ func main() {
 //完事
 ```
 
+&emsp;&emsp;channel本身是不支持timeout的，可以通过select+time的方式实现读channel的超时，比如上面的可以加入超时处理：
+
+```
+import (
+	"fmt"
+	"time"
+)
+
+func work(done chan bool) {
+	fmt.Println("进入新协程，开始搞事情")
+	time.Sleep(time.Second * 3)
+	fmt.Println("新协程搞完事情了")
+	done <- true
+}
+
+func main() {
+	done := make(chan bool, 1)
+	go work(done)
+	fmt.Println("主协程等着。。。")
+	select {
+	case <-time.After(time.Second * 2):
+		fmt.Println("超时了，不再等了")
+	case <-done:
+		fmt.Println("另一个协程完事了")
+	}
+	fmt.Println("完事")
+}
+
+//主协程等着。。。
+//进入新协程，开始搞事情
+//超时了，不再等了
+//完事
+```
