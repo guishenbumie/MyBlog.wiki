@@ -95,3 +95,64 @@ func main() {
 //超时了，不再等了
 //完事
 ```
+
+&emsp;&emsp;使用有缓存的channel实现一个生产者消费者，且消费者加入超时时间，超时就不消费了
+
+```
+import (
+	"fmt"
+	"math/rand"
+	"sync"
+	"time"
+)
+
+var strChan = make(chan string, 3)
+
+func main() {
+	rand.Seed(1000)
+	wg := sync.WaitGroup{}
+	wg.Add(2)
+
+	go receive(strChan, &wg)
+	go send(strChan, &wg)
+
+	wg.Wait()
+}
+
+func receive(ch <-chan string, wg *sync.WaitGroup) {
+	fmt.Println("等待接收。。。")
+	time.Sleep(time.Second)
+
+	//for str := range ch {
+	//	fmt.Println("接收：", str)
+	//}
+Loop:
+	for {
+		select {
+		case <-time.After(time.Second * 3):
+			fmt.Println("超时了")
+			break Loop
+		case str, ok := <-ch:
+			if !ok {
+				fmt.Println("接收完毕")
+				break Loop
+			}
+			fmt.Println("接收：", str)
+		}
+	}
+
+	wg.Done()
+}
+
+func send(ch chan<- string, wg *sync.WaitGroup) {
+	for i := 0; i < 3; i++ {
+		time.Sleep(time.Millisecond * time.Duration(rand.Intn(1000)))
+		ch <- fmt.Sprintf("元素%d", i)
+	}
+
+	fmt.Println("发送完毕")
+	time.Sleep(time.Second * 2)
+	close(ch)
+	wg.Done()
+}
+```
