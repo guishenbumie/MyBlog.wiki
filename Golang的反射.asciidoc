@@ -1,0 +1,123 @@
+&emsp;&emsp;大部分语言都有反射，golang也有。反射是指计算机程序在运行时，可以访问、检测和修改它本身状态或者行为的一种能力。在参数未知时使用interface{}类型的参数来调用函数，则需要使用反射来检查或者更改参数的值，比如go里面的fmt.Printf()或者json.Unmarshal()等函数；还有某些场景需要根据用户的输入来决定实例化哪个结构体、调用哪个方法、设置哪些类型的参数等都不确定，都需要用反射。
+
+## 代码示例
+
+```
+import (
+	"fmt"
+	"reflect"
+)
+
+type Person struct {
+	Name string
+	Age  int
+}
+
+func Add(a, b int) int {
+	return a + b
+}
+
+type NewAdd func(int64, int64) int64
+
+func main() {
+	//reflect.ValueOf可以从interface参数获取其对应的reflect.Value
+	//reflect.TypeOf可以从interface参数获取其对应的reflect.Type
+	var i int32 = 1
+	fmt.Println("value:", reflect.ValueOf(i)) //value: 1
+	fmt.Println("type:", reflect.TypeOf(i))   //type: int32
+	fmt.Println()
+
+	//reflect.Value可以调用Type()获取其对应的reflect.Type
+	p := Person{
+		Name: "张三丰",
+		Age:  240,
+	}
+	reflectValue := reflect.ValueOf(p)
+	reflectType := reflectValue.Type() //获得的Type包含reflectValue的各种方法，且还多出一些方式
+
+	fmt.Println("value:", reflectValue)      //value: {张三丰 240}
+	fmt.Println("type:", reflectType)        //type: main.Person
+	fmt.Println("type:", reflectType.Kind()) //type: struct
+	num := reflectType.NumField()
+	for i := 0; i < num; i++ {
+		fmt.Println("field name:", reflectType.Field(i).Name)
+		fmt.Println("field Type:", reflectType.Field(i).Type)
+		//field name: Name
+		//field Type: string
+		//field name: Age
+		//field Type: int
+	}
+	fmt.Println()
+
+	//根据Type创建新的Value
+	newPerson := reflect.New(reflectType)
+	newPerson.Elem().FieldByName("Name").SetString("张无忌")
+	newPerson.Elem().FieldByName("Age").SetInt(100)
+	fmt.Println("new person:", newPerson) //new person: &{张无忌 100}
+	fmt.Println("old person:", p)         //old person: {张三丰 240}
+	fmt.Println()
+
+	//通过类型断言转换为原类型
+	personInterface := reflect.ValueOf(p).Interface()
+	if origin, ok := personInterface.(Person); ok {
+		fmt.Println(origin.Name, origin.Age) //张三丰 240
+	}
+	fmt.Println()
+
+	//修改原数据的值
+	reflectPointerValue := reflect.ValueOf(&p)
+	reflectPointerValue.Elem().Field(0).SetString("太极张三丰")
+	fmt.Println("new old person:", p) //new old person: {太极张三丰 240}
+	fmt.Println()
+
+	//slice的反射操作
+	s := make([]int, 0)
+	sType := reflect.TypeOf(s)
+	reflectSlice := reflect.MakeSlice(sType, 0, 0)
+	v := 10
+	rv := reflect.ValueOf(v)
+	reflectSlice = reflect.Append(reflectSlice, rv)
+	fmt.Println(reflectSlice.Interface().([]int)) //[10]
+	fmt.Println()
+
+	//map的反射操作
+	m := make(map[string]int)
+	mType := reflect.TypeOf(m)
+	reflectMap := reflect.MakeMap(mType)
+	k := "test"
+	rk := reflect.ValueOf(k)
+	reflectMap.SetMapIndex(rk, rv)
+	fmt.Println(reflectMap.Interface().(map[string]int)) //map[test:10]
+	fmt.Println()
+
+	//通过反射调用函数
+	methodValue := reflect.ValueOf(Add)
+	methodType := methodValue.Type()
+	argv := make([]reflect.Value, methodType.NumIn())
+	argv[0] = reflect.ValueOf(3)
+	argv[1] = reflect.ValueOf(4)
+	result := methodValue.Call(argv)
+	fmt.Println(result[0].Int()) //7
+	fmt.Println()
+
+	//动态创建函数
+	newMethodType := reflect.TypeOf(NewAdd(nil))
+	mul := reflect.MakeFunc(newMethodType, func(args []reflect.Value) (results []reflect.Value) {
+		a := args[0].Int()
+		b := args[1].Int()
+		return []reflect.Value{reflect.ValueOf(a + b)}
+	})
+	if fn, ok := mul.Interface().(NewAdd); ok {
+		fmt.Println(fn(5, 6)) //11
+	}
+	fmt.Println()
+}
+```
+
+## golang反射的法则
+
+1. 反射可以使正常的interface转化为反射定义的类型（reflect.Type和reflect.Value）。
+
+2. 转化后经过修改的reflect.Value可以由interface()函数转化回原类型继续在程序中使用。
+
+3. 修改反射定义的类型时，其值必须是可设置的。
