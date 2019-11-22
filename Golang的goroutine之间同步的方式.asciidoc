@@ -1,0 +1,36 @@
+&emsp;&emsp;golang的并发处理单元是goroutine（协程），多个goroutine之间进行数据同步时，主要有三种方式：sync包、channel和context包。
+
+## sync.WaitGroup
+
+&emsp;&emsp;sync.WaitGroup里面是使用atomic实现的对状态量更改实现多协程数据同步的
+
+```
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+func main() {
+	var wg sync.WaitGroup
+	wg.Add(1) //添加要等待的计数
+	go func() {
+		fmt.Println("进入新协程，开始搞事情")
+		time.Sleep(time.Second)
+		fmt.Println("新协程搞完事情了")
+		wg.Done() //计数减一
+	}()
+	fmt.Println("主协程等着。。。")
+	wg.Wait() //阻塞，等待所有相关的协程执行完
+	fmt.Println("完事")
+}
+
+//主协程等着。。。
+//进入新协程，开始搞事情
+//新协程搞完事情了
+//完事
+```
+
+## channel
+
+&emsp;&emsp;
