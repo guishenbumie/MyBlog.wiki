@@ -33,4 +33,32 @@ func main() {
 
 ## channel
 
-&emsp;&emsp;
+&emsp;&emsp;上面的操作，可以通过无缓冲的channel，一个协程从这个channel取数据，取不到会阻塞，等另一个协程往channel中塞值后，阻塞的协程拿到数据会往下继续执行。
+
+```
+import (
+	"fmt"
+	"time"
+)
+
+func work(done chan bool) {
+	fmt.Println("进入新协程，开始搞事情")
+	time.Sleep(time.Second)
+	fmt.Println("新协程搞完事情了")
+	done <- true
+}
+
+func main() {
+	done := make(chan bool, 1)
+	go work(done)
+	fmt.Println("主协程等着。。。")
+	<-done
+	fmt.Println("完事")
+}
+
+//主协程等着。。。
+//进入新协程，开始搞事情
+//新协程搞完事情了
+//完事
+```
+
