@@ -1,5 +1,4 @@
 ## Golang
-
 * 基本知识
     * [Effective go总结](https://github.com/guishenbumie/MyBlog/wiki/Effective-go总结)
     * [Golang测试](https://github.com/guishenbumie/MyBlog/wiki/Goland测试)
@@ -22,15 +21,17 @@
 
 ## Java
 
-* 算法
-    * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
+## 算法
+* 字符串
     * [字符、字符串](https://github.com/guishenbumie/MyBlog/wiki/字符、字符串)
     * [翻转字符串](https://github.com/guishenbumie/MyBlog/wiki/翻转字符串)
     * [最长回文子串](https://github.com/guishenbumie/MyBlog/wiki/最长回文子串)
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
+* 数组
+* 其他
+    * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
 ## 数据库
-
 * MySQL
     * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL%E6%B3%A8%E6%84%8F%E7%82%B9)
     * [Mysql的Explain简述](https://github.com/guishenbumie/MyBlog/wiki/Mysql的Explain简述)
@@ -48,7 +49,6 @@
     * [Git](https://github.com/guishenbumie/MyBlog/wiki/git)
 
 ## 其他
-
 * [分布式消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
     * [NSQ](https://github.com/guishenbumie/MyBlog/wiki/NSQ)
     * [NSQ示例代码](https://github.com/guishenbumie/MyBlog/wiki/NSQ示例)
