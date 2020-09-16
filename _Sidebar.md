@@ -27,6 +27,7 @@
     * [字符、字符串](https://github.com/guishenbumie/MyBlog/wiki/字符、字符串)
     * [翻转字符串](https://github.com/guishenbumie/MyBlog/wiki/翻转字符串)
     * [最长回文子串](https://github.com/guishenbumie/MyBlog/wiki/最长回文子串)
+    * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
 
 ## 数据库
 
