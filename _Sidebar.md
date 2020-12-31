@@ -52,6 +52,8 @@
     * [Git](https://github.com/guishenbumie/MyBlog/wiki/git)
 
 ## 其他
+* Linux
+    * [Linux工具](https://github.com/guishenbumie/MyBlog/wiki/Linux工具)
 * [分布式消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
     * [NSQ](https://github.com/guishenbumie/MyBlog/wiki/NSQ)
     * [NSQ示例代码](https://github.com/guishenbumie/MyBlog/wiki/NSQ示例)
