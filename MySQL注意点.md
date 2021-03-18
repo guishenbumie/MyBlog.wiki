@@ -29,4 +29,5 @@
 9. 不要对超过3个表使用join查询。
 
 https://juejin.cn/post/6844903824935632909
+https://cloud.tencent.com/developer/article/1349819
 https://www.cnblogs.com/cxuanBlog/p/12724257.html
