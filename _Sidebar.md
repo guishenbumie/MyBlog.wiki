@@ -56,6 +56,7 @@
 
 ## 其他
 * Linux和网络
+    * [网络基本知识](https://github.com/guishenbumie/MyBlog/wiki/网络基本知识)
     * [Linux工具](https://github.com/guishenbumie/MyBlog/wiki/Linux工具)
     * [tcpdump](https://github.com/guishenbumie/MyBlog/wiki/tcpdump)
 * [分布式消息队列](https://github.com/guishenbumie/MyBlog/wiki/分布式消息队列)
