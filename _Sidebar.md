@@ -31,6 +31,8 @@
     * [最长回文子串](https://github.com/guishenbumie/MyBlog/wiki/最长回文子串)
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
 * 数组
+* 图
+    * [DFS和BFS]（https://github.com/guishenbumie/MyBlog/wiki/图）
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
