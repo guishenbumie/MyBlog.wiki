@@ -32,7 +32,7 @@
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
 * 数组
 * 图
-    * [DFS和BFS]（https://github.com/guishenbumie/MyBlog/wiki/图）
+    * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
