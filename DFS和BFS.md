@@ -9,3 +9,5 @@
 深度优先搜索使用堆栈实现（易于编写，用递归，但容易爆栈），广度优先搜索使用队列实现（可以自己控制队列长度）。
 
 深度优先搜索和广度优先搜索的讲解https://blog.csdn.net/a396901990/article/details/45028741
+
+https://github.com/sisterAn/blog/issues/25
