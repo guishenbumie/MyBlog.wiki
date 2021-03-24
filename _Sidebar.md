@@ -33,6 +33,7 @@
 * 数组
 * 图
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
+    * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
