@@ -24,7 +24,7 @@
 
 ## Java
 
-## 算法
+## 算法和数据结构
 * 字符串
     * [字符、字符串](https://github.com/guishenbumie/MyBlog/wiki/字符、字符串)
     * [翻转字符串](https://github.com/guishenbumie/MyBlog/wiki/翻转字符串)
@@ -38,6 +38,7 @@
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
     * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
 * 其他
+    * [堆栈](https://github.com/guishenbumie/MyBlog/wiki/堆栈)
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
 ## 数据库
