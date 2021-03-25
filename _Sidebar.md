@@ -30,10 +30,11 @@
     * [翻转字符串](https://github.com/guishenbumie/MyBlog/wiki/翻转字符串)
     * [最长回文子串](https://github.com/guishenbumie/MyBlog/wiki/最长回文子串)
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
-* 数组
+* 数组和链表
 * 排序和查找
     * [常用排序算法](https://github.com/guishenbumie/MyBlog/wiki/常用排序算法)
     * [常用查找算法](https://github.com/guishenbumie/MyBlog/wiki/常用查找算法)
+* 树
 * 图
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
     * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
