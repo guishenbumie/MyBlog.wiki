@@ -32,6 +32,9 @@
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
 * 数组和链表
     * [跳跃表](https://github.com/guishenbumie/MyBlog/wiki/跳跃表)
+* 堆、栈和队列
+    * [堆栈](https://github.com/guishenbumie/MyBlog/wiki/堆栈)
+    * [优先级队列和二叉堆](https://github.com/guishenbumie/MyBlog/wiki/优先级队列和二叉堆)
 * 排序和查找
     * [常用排序算法](https://github.com/guishenbumie/MyBlog/wiki/常用排序算法)
     * [常用查找算法](https://github.com/guishenbumie/MyBlog/wiki/常用查找算法)
@@ -40,7 +43,6 @@
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
     * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
 * 其他
-    * [堆栈](https://github.com/guishenbumie/MyBlog/wiki/堆栈)
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
 ## 数据库
