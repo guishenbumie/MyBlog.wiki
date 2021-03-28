@@ -31,6 +31,7 @@
     * [最长回文子串](https://github.com/guishenbumie/MyBlog/wiki/最长回文子串)
     * [字符串的全排序](https://github.com/guishenbumie/MyBlog/wiki/字符串的全排序)
 * 数组和链表
+    * [hash表](https://github.com/guishenbumie/MyBlog/wiki/hash表)
     * [跳跃表](https://github.com/guishenbumie/MyBlog/wiki/跳跃表)
 * 堆、栈和队列
     * [堆栈](https://github.com/guishenbumie/MyBlog/wiki/堆栈)
