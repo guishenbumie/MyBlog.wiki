@@ -13,3 +13,11 @@ https://mp.weixin.qq.com/s?__biz=MzU1MDE4MzUxNA==&mid=2247483679&idx=1&sn=4a5184
 https://mp.weixin.qq.com/s?__biz=MzU1MDE4MzUxNA==&mid=2247484577&idx=1&sn=dd21ea50b46935a7763d1d4682f0e40f&scene=21#wechat_redirect
 
 java hashmap的超级简单的讲解https://mp.weixin.qq.com/s?__biz=MzU1MDE4MzUxNA==&mid=2247484128&idx=1&sn=f26f61378a9677c120e0d4a36f8d6e01&chksm=fba535d5ccd2bcc35b4f92a5e1bfe282845e7220ba99d3833e5b9dc05397ea6f81e88e6c7507&scene=21#wechat_redirect
+
+分布式系统中常用到hash算法，但是使用的是一致性hash算法，传统的哈希表中，添加或删除一个槽位的几乎需要对所有关键字进行重新映射；在使用一致哈希算法后，哈希表槽位数（大小）的改变平均只需要对 K/n 个关键字重新映射，其中K是关键字的数量，n是槽位数量。
+
+一致哈希将每个对象映射到圆环边上的一个点，系统再将可用的节点机器映射到圆环的不同位置。查找某个对象对应的机器时，需要用一致哈希算法计算得到对象对应圆环边上位置，沿着圆环边上查找直到遇到某个节点机器，这台机器即为对象应该保存的位置。 当删除一台节点机器时，这台机器上保存的所有对象都要移动到下一台机器。添加一台机器到圆环边上某个点时，这个点的下一台机器需要将这个节点前对应的对象移动到新机器上。 更改对象在节点机器上的分布可以通过调整节点机器的位置来实现。
+
+https://crossoverjie.top/2018/01/08/Consistent-Hash/
+
+https://segmentfault.com/a/1190000021199728
