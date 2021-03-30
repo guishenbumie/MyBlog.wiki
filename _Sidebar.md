@@ -40,7 +40,8 @@
     * [常用排序算法](https://github.com/guishenbumie/MyBlog/wiki/常用排序算法)
     * [常用查找算法](https://github.com/guishenbumie/MyBlog/wiki/常用查找算法)
 * 树
-    * [二叉查找树和平衡二叉树]()
+    * [二叉查找树和平衡二叉树](https://github.com/guishenbumie/MyBlog/wiki/二叉查找树和平衡二叉树)
+    * [红黑树]()
     * [B树和B➕树](https://github.com/guishenbumie/MyBlog/wiki/B树和B➕树)
 * 图
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
