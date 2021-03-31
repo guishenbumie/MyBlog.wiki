@@ -49,6 +49,15 @@
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
 
+## 操作系统和计算机网络
+* 操作系统
+    * [字符编码](https://github.com/guishenbumie/MyBlog/wiki/字符编码)
+    * [Linux工具](https://github.com/guishenbumie/MyBlog/wiki/Linux工具)
+    * [tcpdump](https://github.com/guishenbumie/MyBlog/wiki/tcpdump)
+* 计算机网络
+    * [网络基本知识](https://github.com/guishenbumie/MyBlog/wiki/网络基本知识)
+    * [从输入URL到页面加载](https://github.com/guishenbumie/MyBlog/wiki/从输入URL到页面加载)
+
 ## 数据库
 * MySQL
     * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL%E6%B3%A8%E6%84%8F%E7%82%B9)
@@ -85,7 +94,6 @@
     * [分布式事务](https://github.com/guishenbumie/MyBlog/wiki/分布式事务)
     * [性能优化](https://github.com/guishenbumie/MyBlog/wiki/性能优化)
     * [Docker简单介绍](https://github.com/guishenbumie/MyBlog/wiki/Docker简单介绍)
-    * [从输入URL到页面加载](https://github.com/guishenbumie/MyBlog/wiki/从输入URL到页面加载)
     * [大端序小端序](https://github.com/guishenbumie/MyBlog/wiki/大端序小端序)
     * [bitmap](https://github.com/guishenbumie/MyBlog/wiki/bitmap)
     * [限流器](https://github.com/guishenbumie/MyBlog/wiki/限流器)
