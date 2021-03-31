@@ -52,6 +52,7 @@
 ## 操作系统和计算机网络
 * 操作系统
     * [字符编码](https://github.com/guishenbumie/MyBlog/wiki/字符编码)
+    * [进程和线程](https://github.com/guishenbumie/MyBlog/wiki/进程和线程)
     * [Linux工具](https://github.com/guishenbumie/MyBlog/wiki/Linux工具)
     * [tcpdump](https://github.com/guishenbumie/MyBlog/wiki/tcpdump)
 * 计算机网络
