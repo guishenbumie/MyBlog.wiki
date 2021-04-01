@@ -47,6 +47,7 @@
 * 图
     * [图基本概念](https://github.com/guishenbumie/MyBlog/wiki/图基本概念)
     * [DFS和BFS](https://github.com/guishenbumie/MyBlog/wiki/DFS和BFS)
+    * [Dijkstra和Floyd](https://github.com/guishenbumie/MyBlog/wiki/Dijkstra和Floyd)
     * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
