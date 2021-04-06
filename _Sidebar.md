@@ -52,6 +52,7 @@
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
     * [贪心算法](https://github.com/guishenbumie/MyBlog/wiki/贪心算法)
+    * [回溯算法](https://github.com/guishenbumie/MyBlog/wiki/回溯算法)
 
 ## 操作系统和计算机网络
 * 操作系统
