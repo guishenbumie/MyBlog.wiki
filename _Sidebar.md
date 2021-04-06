@@ -51,6 +51,7 @@
     * [A*算法](https://github.com/guishenbumie/MyBlog/wiki/A*算法)
 * 其他
     * [动态规划](https://github.com/guishenbumie/MyBlog/wiki/动态规划)
+    * [贪心算法](https://github.com/guishenbumie/MyBlog/wiki/贪心算法)
 
 ## 操作系统和计算机网络
 * 操作系统
