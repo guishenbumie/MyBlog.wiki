@@ -7,3 +7,6 @@ Welcome to the MyBlog wiki!
 再有，如果题目允许排序，则可以考虑排序。比如，寻找和为定值的两个数中，先排序，然后用前后两个指针往中间扫。而如果如果已经排好序了（如杨氏矩阵查找中），则想想有无必要二分。但是，如果题目不允许排序呢？这个时候，我们可以考虑不改变数列顺序的贪心算法（如最小生成树Prim、Kruskal及最短路dijkstra），或动态规划（如 01背包问题，每一步都在决策）。
 
 最后，注意细节处理，不要忽略边界条件，如字符串转换成整数。
+
+还没学完
+https://wizardforcel.gitbooks.io/the-art-of-programming-by-july/content/00.01.html
