@@ -65,7 +65,6 @@
     * [Linux工具](https://github.com/guishenbumie/MyBlog/wiki/Linux工具)
     * [tcpdump](https://github.com/guishenbumie/MyBlog/wiki/tcpdump)
 * 计算机网络
-    * [网络基本知识](https://github.com/guishenbumie/MyBlog/wiki/网络基本知识)
     * [计算机网络体系结构](https://github.com/guishenbumie/MyBlog/wiki/计算机网络体系结构)
     * [网络层](https://github.com/guishenbumie/MyBlog/wiki/网络层)
     * [运输层](https://github.com/guishenbumie/MyBlog/wiki/运输层)
