@@ -44,3 +44,7 @@ record lock、gap lock、next-key lock //TODO 待深入研究
 1. 多个事务并发存取多个表，以相同的顺序访问表
 2. 同一个事务中，尽可能做到一次锁定所需要的所有资源
 3. 对于非常容易产生死锁的业务部分，可以尝试使用升级锁定颗粒度，通过表级锁定来减少死锁产生的概率
+
+### 悲观锁和乐观锁
+
+https://github.com/guishenbumie/MyBlog/wiki/MySQL的悲观锁和乐观锁
