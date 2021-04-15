@@ -61,7 +61,79 @@ MySQL中的数据、索引以及其他对象是如何存储的，是一套文件
 
 还有很多不同，MyISAM是MySQL最开始的存储引擎，现在基本上默认都是InnoDB。
 
-## 关联查询
+## 连接查询
 
-### 内联查询
+### 内连查询
+
+是指所有查询出的结果都是能够在连接的表中有对应记录的。
+
+```
+//book表
+id    b_name
+1     天龙八部
+2     雪中悍刀行
+3     英雄志
+4     搜神记
+```
+```
+//character表
+id    c_name     book_id
+1     乔峰        1
+2     徐凤年      2
+3     李纯罡      2
+4     卢云        3
+5     李逍遥      null
+```
+
+现在查询出人物和他对应所在的书`select c.c_name, c.b_name from character c INNER JOIN book b ON c.book_id = b.id;`，查询结果：
+```
+c_name    b_name
+乔峰      天龙八部
+徐凤年    雪中悍刀行
+李纯罡    雪中悍刀行
+卢云      英雄志
+```
+"李逍遥"没有部分，所以结果中没有他
+
+### 左/右外连接查询
+
+左外连接是指以左边的表的数据为基准，去匹配右边的表的数据，如果匹配到就显示，匹配不到就显示为null。
+
+右外连接同理，以右边的表的数据为基准，去匹配左边的表的数据，如果匹配到就显示，匹配不到就显示为null。
+
+比如上面的book和character表，使用左外连接查询人物和他对应的书，`select c.c_name, c.b_name from character c LEFT JOIN book b ON c.book_id = b.id;`，查询结果：
+```
+c_name    b_name
+乔峰      天龙八部
+徐凤年    雪中悍刀行
+李纯罡    雪中悍刀行
+卢云      英雄志
+李逍遥    null
+```
+
+### 全外连接
+
+把两张表的字段都查出来，没有对应的值就显示null，但是注意：mysql是没有全外连接的(mysql中没有full outer join关键字)，想要达到全外连接的效果，可以使用union关键字连接左外连接和右外连接。
+
+```
+select c.c_name, c.b_name 
+    from character c 
+    LEFT JOIN book b 
+    ON c.book_id = b.id
+UNION
+select c.c_name, c.b_name 
+    from character c 
+    RIGHT JOIN book b 
+    ON c.book_id = b.id;
+```
+查询结果：
+```
+c_name    b_name
+乔峰      天龙八部
+徐凤年    雪中悍刀行
+李纯罡    雪中悍刀行
+卢云      英雄志
+李逍遥    null
+null     搜神记
+```
 
