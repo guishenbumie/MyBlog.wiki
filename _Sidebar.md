@@ -76,7 +76,7 @@
 * MySQL
     * [MySQL基础](https://github.com/guishenbumie/MyBlog/wiki/MySQL基础)
     * [MySQL索引](https://github.com/guishenbumie/MyBlog/wiki/MySQL索引)
-    * [MySQL事务](https://github.com/guishenbumie/MyBlog/wiki/事务)
+    * [MySQL事务](https://github.com/guishenbumie/MyBlog/wiki/MySQL事务)
     * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL%E6%B3%A8%E6%84%8F%E7%82%B9)
     * [MySQL的Explain简述](https://github.com/guishenbumie/MyBlog/wiki/Mysql的Explain简述)
     * [MySQL的悲观锁和乐观锁](https://github.com/guishenbumie/MyBlog/wiki/MySQL的悲观锁和乐观锁)
