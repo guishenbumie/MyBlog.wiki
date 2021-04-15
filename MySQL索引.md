@@ -29,3 +29,7 @@ MySQL中使用较多的索引有Hash索引，B+树索引；InnoDB存储引擎的
 
 ![InnoDB](https://pic3.zhimg.com/80/v2-102a96f8f65ffe3cbdf6894feabe76da_1440w.jpg)
 
+### 为什么不用B-树，而使用B+树
+
+https://github.com/guishenbumie/MyBlog/wiki/B树和B➕树
+
