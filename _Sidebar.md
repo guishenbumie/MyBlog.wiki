@@ -76,11 +76,10 @@
 * MySQL
     * [MySQL基础](https://github.com/guishenbumie/MyBlog/wiki/MySQL基础)
     * [MySQL索引](https://github.com/guishenbumie/MyBlog/wiki/MySQL索引)
+    * [MySQL事务](https://github.com/guishenbumie/MyBlog/wiki/事务)
     * [MySQL注意点](https://github.com/guishenbumie/MyBlog/wiki/MySQL%E6%B3%A8%E6%84%8F%E7%82%B9)
-    * [Mysql的Explain简述](https://github.com/guishenbumie/MyBlog/wiki/Mysql的Explain简述)
-    * [事务](https://github.com/guishenbumie/MyBlog/wiki/事务)
+    * [MySQL的Explain简述](https://github.com/guishenbumie/MyBlog/wiki/Mysql的Explain简述)
     * [MySQL的悲观锁和乐观锁](https://github.com/guishenbumie/MyBlog/wiki/MySQL的悲观锁和乐观锁)
-    * [MySQL为什么不使用红黑树、B-树，而是用B➕树](https://github.com/guishenbumie/MyBlog/wiki/mysql为什么不使用红黑树、B-树，而是用B-树)
 * Redis
     * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
     * [Redis事务](https://github.com/guishenbumie/MyBlog/wiki/Redis事务)
