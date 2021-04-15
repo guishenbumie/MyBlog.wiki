@@ -139,8 +139,70 @@ null     搜神记
 
 ## 联合查询
 
-union：将多次查询(多条select语句), 在记录上进行拼接(字段不会增加)，两次查询的列数必须一致，union会去掉重复的行。如果不想去掉重复的行，可以使用union all。联合查询只要求字段一样, 跟数据类型无关
+union：将多次查询(多条select语句), 在记录上进行拼接(字段不会增加)，两次查询的列数必须一致，union会去掉重复的行。如果不想去掉重复的行，可以使用union all。联合查询只要求字段一样, 跟数据类型无关，每一条select语句获取的字段数必须严格一致(但是字段类型无关)。如果使用UNION ALL，不会合并重复的记录行，因为没有去重操作，union all的效率更高。
 
+`select * from book union select * from book;`
+结果：
+```
+id    b_name
+1     天龙八部
+2     雪中悍刀行
+3     英雄志
+4     搜神记
+```
 
+`select * from book union all select * from book;`
+结果：
+```
+id    b_name
+1     天龙八部
+2     雪中悍刀行
+3     英雄志
+4     搜神记
+1     天龙八部
+2     雪中悍刀行
+3     英雄志
+4     搜神记
+```
 
-### 
+在联合查询中: order by不能直接使用,需要对查询语句使用括号才行；另外，要order by生效: 必须搭配limit: limit使用限定的最大数即可.
+
+```
+(select * from book order by id limit 10)
+union 
+(select * from book order by id desc limit 10);
+```
+
+## 子查询
+
+子查询: 查询是在某个查询结果之上进行的.(一条select语句内部包含了另外一条select语句).
+
+1. 标量子查询
+
+子查询是单行单列的情况：结果集是一个值，父查询使用：=、 <、 > 等运算符
+
+```
+//获取人物列表中内里最大的人的数据
+select * from character where mp=(select max(mp) from character);
+```
+2. 列子查询
+
+子查询是多行单列的情况：结果集类似于一个数组，父查询使用：in 运算符
+
+//TODO 后面补下，举几个例子
+
+### in和exists的区别
+
+mysql中的in语句是把外表和内表作hash 连接，而exists语句是对外表作loop循环，每次loop循环再对内表进行查询。
+1. 如果查询的两个表大小相当，那么用in和exists差别不大。
+2. 如果两个表中一个较小，一个是大表，则子查询表大的用exists，子查询表小的用in。
+3. not in 和not exists：如果查询语句使用了not in，那么内外表都进行全表扫描，没有用到索引；而not extsts的子查询依然能用到表上的索引。所以无论那个表大，用not exists都比not in要快。
+
+## drop、delete和truncate的区别
+
+```
+            delete                               truncate                   drop
+1. 回滚      可以                                  不可以                     不可以
+2. 删除内容  表结构还在，删除表的全部或者一部分数据行    表结构还在，删除表中的所有数据  从数据库中删除表，所有的数据行，索引和权限也会被删除
+3. 删除速度  慢，需要逐行删除                        快                         最快
+```
