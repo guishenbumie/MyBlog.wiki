@@ -84,6 +84,7 @@
     * [MySQL的Explain简述](https://github.com/guishenbumie/MyBlog/wiki/Mysql的Explain简述)
     * [MySQL的悲观锁和乐观锁](https://github.com/guishenbumie/MyBlog/wiki/MySQL的悲观锁和乐观锁)
     * [MySQL分库分表](https://github.com/guishenbumie/MyBlog/wiki/MySQL分库分表)
+    * [MySQL主从复制和读写分离](https://github.com/guishenbumie/MyBlog/wiki/MySQL主从复制和读写分离)
 * Redis
     * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
     * [Redis事务](https://github.com/guishenbumie/MyBlog/wiki/Redis事务)
