@@ -98,7 +98,9 @@ MySQL并不是跳过offset行，而是取offset+N行，然后放弃前offset行�
 ```
 select * from xxx where age > 20 limit 1000000, 10;//一次取1000010条数据，只返回最后的10条
 //可以修改为
-select * from xxx where id in (select id from xxx where age > 20 limit 1000000, 10);//虽然也读取1000010条数据，但是由于索引覆盖，要查询的所有字段都在索引中，所以速度会很快
+select * from where id in (select id from xxx where age > 20 limit 1000000, 10);
+//或者
+select a.* from xxx a, (select id from xxx where age > 20 limit 1000000, 10) b where a.id=b.id;//虽然也读取1000010条数据，但是由于索引覆盖，要查询的所有字段都在索引中，所以速度会很快
 ```
 
 ## sql的生命周期
