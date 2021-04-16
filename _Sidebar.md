@@ -75,6 +75,7 @@
 ## 数据库
 * MySQL
     * [MySQL基础](https://github.com/guishenbumie/MyBlog/wiki/MySQL基础)
+    * [MySQL稍复杂查询](https://github.com/guishenbumie/MyBlog/wiki/MySQL稍复杂查询)
     * [MySQL索引](https://github.com/guishenbumie/MyBlog/wiki/MySQL索引)
     * [MySQL事务](https://github.com/guishenbumie/MyBlog/wiki/MySQL事务)
     * [MySQL的锁](https://github.com/guishenbumie/MyBlog/wiki/MySQL的锁)
