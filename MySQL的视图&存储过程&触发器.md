@@ -1,2 +1,13 @@
 TODO
 https://blog.csdn.net/ThinkWon/article/details/104778621
+
+### 触发器
+
+触发器是指一段代码，当触发某个事件时，自动执行这些代码。在MySQL数据库中有如下六种触发器：
+
+1. Before Insert
+2. After Insert
+3. Before Update
+4. After Update
+5. Before Delete
+6. After Delete
