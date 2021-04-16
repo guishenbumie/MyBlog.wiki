@@ -89,6 +89,8 @@ select * from xxx limit 5, 10;//检索记录行6-15
 select * from xxx limit 95, -1;//检索记录行96-last
 
 select * from xxx limit 5;//检索前5个记录
+
+select distinct(salary) from xxx order by salary desc limit n-1, 1;//查询第n高的工资
 ````
 
 ### 超大分页
