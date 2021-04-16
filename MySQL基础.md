@@ -1,5 +1,3 @@
-这个人的文档太全了https://blog.csdn.net/ThinkWon/article/details/104778621
-
 ## 数据库三大范式
 
 第一范式：每个列都不可以再拆分。
@@ -46,7 +44,7 @@ float类型数据可以存储至多8位十进制数，并在内存中占4字节�
 
 ## 存储引擎
 
-MySQL中的数据、索引以及其他对象是如何存储的，是一套文件系统的实现。常用的存储引擎是MyISAM和InnoDB。
+MySQL中的数据、索引以及其他对象是如何存储的，是一套文件系统的实现。常用的存储引擎是MyISAM和InnoDB，还有memory、CSV等。
 
 ```
                    MyISAM                                                    InnoDB
