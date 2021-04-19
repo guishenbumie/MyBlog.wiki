@@ -116,9 +116,17 @@ union
 
 子查询: 查询是在某个查询结果之上进行的.(一条select语句内部包含了另外一条select语句).
 
+select后面：仅仅支持标量子查询。
+
+from后面：支持表子查询。
+
+where或having后面：支持标量子查询（单列单行）、列子查询（单列多行）、行子查询（多列多行）
+
+exists后面（即相关子查询）：表子查询（多行、多列）
+
 1. 标量子查询
 
-子查询是单行单列的情况：结果集是一个值，父查询使用：=、 <、 > 等运算符
+子查询是单行单列的情况：结果集是一个值，是指子查询返回的是单一值的标量，如一个数字或一个字符串，也是子查询中最简单的返回形式。父查询使用：=、 <、 > 等运算符
 
 ```
 //获取人物列表中内里最大的人的数据
@@ -126,9 +134,29 @@ select * from character where mp=(select max(mp) from character);
 ```
 2. 列子查询
 
-子查询是多行单列的情况：结果集类似于一个数组，父查询使用：in 运算符
+子查询是多行单列的情况：结果集类似于一个数组，该结果通常来自对表的某个字段查询返回，父查询使用：in(not in) 运算符等
 
-//TODO 后面补下，举几个例子
+```
+//获取雪中悍刀行的人物，当然，这个sql有点蠢，只是为了表示列子查询的例子
+select * from character where book_id in (select id from book where b_name = '雪中悍刀行');
+```
+
+3. 行子查询
+
+子查询是单行多列的情况：该子查询的结果通常是对表的某行数据进行查询而返回的结果集。
+
+```
+SELECT * FROM table1 WHERE (1,2) = (SELECT column1, column2 FROM table2)
+SELECT * FROM article WHERE (title,content,uid) = (SELECT title,content,uid FROM blog WHERE bid=2)
+```
+
+4. 表子查询
+
+结果集一般为多行多列：指子查询返回的结果集是 N 行 N 列的一个表数据。
+
+```
+SELECT * FROM article WHERE (title,content,uid) IN (SELECT title,content,uid FROM blog)
+```
 
 ## 聚合函数
 
@@ -227,8 +255,11 @@ userid    count(salary)
 2         1
 3         1
 
-select playerno from PENALTIES where count(*)>1 group by playerno;//这个会执行失败，不能使用WHERE子句对分组后的结果进行过滤，不能在WHERE子句中使用组函数，仅用于过滤行，因为WHERE子句比GROUP BY先执行，而组函数必须在分完组之后才执行，且分完组后必须使用having子句进行结果集的过滤。
+select playerno from PENALTIES where count(*)>1 group by playerno;
+//这个会执行失败，不能使用WHERE子句对分组后的结果进行过滤；不能在WHERE子句中使用组函数，仅用于过滤行
+//因为WHERE子句比GROUP BY先执行，而组函数必须在分完组之后才执行，且分完组后必须使用having子句进行结果集的过滤。
 //where子句在分组前对记录进行过滤；having子句在分组后对记录进行过滤
+//改为
 select salary,count(*) from salary_tab where salary>=2000 group by salary having count(*)>=0;
 =>
 salary    count(*)
