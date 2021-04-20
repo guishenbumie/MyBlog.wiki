@@ -24,7 +24,7 @@
 
 ## Java
 * 基础
-    * [Java基本知识](https://github.com/guishenbumie/MyBlog/wiki/Java基础)
+    * [Java基本知识](https://github.com/guishenbumie/MyBlog/wiki/Java基本知识)
 * 并发
 * JVM
 * Netty
