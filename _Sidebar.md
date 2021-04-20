@@ -23,6 +23,11 @@
     * [Govendor](https://github.com/guishenbumie/MyBlog/wiki/Govendor简介)
 
 ## Java
+* 基础
+    * [Java基本知识](https://github.com/guishenbumie/MyBlog/wiki/Java基础)
+* 并发
+* JVM
+* Netty
 
 ## 算法和数据结构
 * 字符串
