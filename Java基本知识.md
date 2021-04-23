@@ -100,3 +100,22 @@ String: 不可变的字符序列，若要向其中添加新字符需要创建一
 StringBuilder: 可变字符序列，支持向其中添加新字符（无需创建新对象）
 
 StringBuffer: 可以看作线程安全版的StringBuilder
+
+## Object类
+
+Object 类是所有类的父类，也就是说 Java 的所有类都继承了 Object，子类可以使用 Object 的所有方法。
+
+定义了clone(), equals(), hashCode(), toString(), notify(), notifyAll(), wait(), finalize(), getClass()这些方法
+
+## == 和 equals 的区别是什么
+
+== : 它的作用是判断两个对象的地址是不是相等。即，判断两个对象是不是同一个对象。(基本数据类型 == 比较的是值，引用数据类型 == 比较的是内存地址)
+
+equals() : 它的作用也是判断两个对象是否相等。但它一般有两种使用情况：
+> 1：类没有覆盖 equals() 方法。则通过 equals() 比较该类的两个对象时，等价于通过“==”比较这两个对象。
+> 
+> 2：类覆盖了 equals() 方法。一般，我们都覆盖 equals() 方法来两个对象的内容相等；若它们的内容相等，则返回 true (即，认为这两个对象相等)。
+
+String中的equals方法是被重写过的，因为object的equals方法是比较的对象的内存地址，而String的equals方法比较的是对象的值。
+
+## 值传递
