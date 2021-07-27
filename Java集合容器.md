@@ -19,9 +19,73 @@ LinkedHashSet  NavigableSet
                  LinkedHashMap            NavigableMap
 ```
 
-1.1 List：一个有序（元素存入集合的顺序和取出的顺序一致）容器，元素可以重复，可以插入多个null元素，元素都有索引。
+# List
 
-* ArrayList：
+List：一个有序（元素存入集合的顺序和取出的顺序一致）容器，元素可以重复，可以插入多个null元素，元素都有索引。
 
-1.2 Set：一个无序（存入和取出顺序有可能不一致）容器，不可以存储重复元素，只允许存入一个null元素，必须保证元素唯一性。
-2.1 Map：一个键值对集合，存储键、值和之间的映射。 Key无序，唯一；value 不要求有序，允许重复。
+## ArrayList
+
+Object数组
+
+## Vector
+
+Object数组；比arraylist多了个同步化机制（线程安全），效率较低
+
+## LinkedList
+
+双向循环链表
+
+
+# Set
+
+Set：一个无序（存入和取出顺序有可能不一致）容器，不可以存储重复元素，只允许存入一个null元素，必须保证元素唯一性。
+
+## HashSet
+
+无序，唯一；基于 HashMap 实现的，底层采用 HashMap 来保存元素
+
+## LinkedHashSet
+
+LinkedHashSet 继承自 HashSet，并且其内部是通过 LinkedHashMap 来实现的。
+
+## TreeSet
+
+有序，唯一；红黑树(自平衡的排序二叉树。)
+
+
+# Map
+
+Map：一个键值对集合，存储键、值和之间的映射。 Key无序，唯一；value 不要求有序，允许重复。
+
+## HashMap
+
+JDK1.8之前HashMap由数组+链表组成的，数组是HashMap的主体，链表则是主要为了解决哈希冲突而存在的（“拉链法”解决冲突）.JDK1.8以后在解决哈希冲突时有了较大的变化，当链表长度大于阈值（默认为8）时，将链表转化为红黑树，以减少搜索时间
+
+## LinkedHashMap
+
+LinkedHashMap 继承自 HashMap，所以它的底层仍然是基于拉链式散列结构即由数组和链表或红黑树组成。另外，LinkedHashMap 在上面结构的基础上，增加了一条双向链表，使得上面的结构可以保持键值对的插入顺序。同时通过对链表进行相应的操作，实现了访问顺序相关逻辑。
+
+## HashTable
+
+hashmap多了个线程安全
+
+## TreeMap
+
+红黑树（自平衡的排序二叉树）
+
+# fail-fast
+
+是java集合的一种错误检测机制，当多个线程对集合进行结构上的改变的操作时，有可能会产生 fail-fast 机制。
+
+例如：假设存在两个线程（线程1、线程2），线程1通过Iterator在遍历集合A中的元素，在某个时候线程2修改了集合A的结构（是结构上面的修改，而不是简单的修改集合元素的内容），那么这个时候程序就会抛出 ConcurrentModificationException 异常，从而产生fail-fast机制。
+
+原因：迭代器在遍历时直接访问集合中的内容，并且在遍历过程中使用一个 modCount 变量。集合在被遍历期间如果内容发生变化，就会改变modCount的值。每当迭代器使用hashNext()/next()遍历下一个元素之前，都会检测modCount变量是否为expectedmodCount值，是的话就返回遍历；否则抛出异常，终止遍历。
+
+解决办法：
+
+在遍历过程中，所有涉及到改变modCount值得地方全部加上synchronized。
+
+使用CopyOnWriteArrayList来替换ArrayList
+
+
+
