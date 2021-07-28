@@ -35,6 +35,28 @@ Object数组；比arraylist多了个同步化机制（线程安全），效率�
 
 双向循环链表
 
+## Iterator迭代器
+
+Iterator 接口提供遍历任何 Collection 的接口。我们可以从一个 Collection 中使用迭代器方法来获取迭代器实例。迭代器取代了 Java 集合框架中的 Enumeration，迭代器允许调用者在迭代过程中移除元素。（Enumeration是线程安全的）。Iterator 的特点是只能单向遍历，但是更加安全，因为它可以确保，在当前遍历的集合元素被更改的时候，就会抛出 ConcurrentModificationException 异常。
+
+```
+List<String> list = new ArrayList<>();
+Iterator<String> it = list.iterator();
+while(it.hasNext()){
+  String obj = it.next();
+  System.out.println(obj);
+}
+```
+
+**如何边遍历边移除 Collection 中的元素？**
+
+```
+//边遍历边修改 Collection 的唯一正确方式是使用 Iterator.remove() 方法
+Iterator<Integer> it = list.iterator();
+while(it.hasNext()){
+    it.remove();
+}
+```
 
 # Set
 
