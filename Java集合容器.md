@@ -58,6 +58,17 @@ while(it.hasNext()){
 }
 ```
 
+## 遍历list
+
+可通过for循环遍历、迭代器、foreach遍历三种方式。
+
+Collections 框架中提供了一个 RandomAccess 接口，用来标记 List 实现是否支持 Random Access。
+> 如果一个数据集合实现了该接口，就意味着它支持 Random Access，按位置读取元素的平均时间复杂度为 O(1)，如ArrayList。
+> 
+> 如果没有实现该接口，表示不支持 Random Access，如LinkedList。
+
+推荐的做法就是，支持 Random Access 的列表可用 for 循环遍历，否则建议用 Iterator 或 foreach 遍历。
+
 # Set
 
 Set：一个无序（存入和取出顺序有可能不一致）容器，不可以存储重复元素，只允许存入一个null元素，必须保证元素唯一性。
@@ -74,6 +85,39 @@ LinkedHashSet 继承自 HashSet，并且其内部是通过 LinkedHashMap 来实�
 
 有序，唯一；红黑树(自平衡的排序二叉树。)
 
+
+## Iterator
+
+Iterator 接口提供遍历任何 Collection 的接口。我们可以从一个 Collection 中使用迭代器方法来获取迭代器实例。Iterator 的特点是只能单向遍历，但是更加安全，因为它可以确保，在当前遍历的集合元素被更改的时候，就会抛出 ConcurrentModificationException 异常。
+
+```
+List<String> list = new ArrayList<>();
+Iterator<String> it = list.iterator();
+while(it.hasNext()){
+  String obj = it.next();
+  System.out.println(obj);
+}
+```
+
+### 如何边遍历边移除 Collection 中的元素
+
+边遍历边修改 Collection 的唯一正确方式是使用 Iterator.remove() 方法：
+
+```
+Iterator<Integer> it = list.iterator();
+while(it.hasNext()){
+   *// do something*
+   it.remove();
+}
+```
+
+下面是常见错误，会报 ConcurrentModificationException 异常：
+
+```
+for(Integer i : list){
+   list.remove(i)
+}
+```
 
 # Map
 
