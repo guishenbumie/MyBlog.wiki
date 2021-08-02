@@ -25,15 +25,51 @@ List：一个有序（元素存入集合的顺序和取出的顺序一致）容�
 
 ## ArrayList
 
-Object数组
+底层是Object数组，实现了 RandomAccess 接口，是一种随机访问模式。
+
+比较适合顺序添加、随机访问的场景。
+
+删除和插入都需要很多元素的复制，如果元素比较多，会比较损耗性能。
+
+不是线程安全的
+
+动态扩容默认增加50%。
 
 ## Vector
 
-Object数组；比arraylist多了个同步化机制（线程安全），效率较低
+Object数组；比arraylist多了个同步化机制（线程安全），使用了 Synchronized 来实现线程同步，效率较低。
+
+动态扩容默认增加1倍。
 
 ## LinkedList
 
-双向循环链表
+双向循环链表，比ArrayList更占内存，除了存储数据，还存储了两个引用，一个指向前一个元素，一个指向后一个元素。
+
+删除和插入快。
+
+没有实现 RandomAccess 接口，表示不支持随机访问。
+
+不是线程安全的。
+
+## 数组和list的转换
+
+数组转 List：使用 Arrays. asList(array) 进行转换。
+
+List 转数组：使用 List 自带的 toArray() 方法。
+
+## 多线程场景下使用list
+
+可以使用Collections 的 synchronizedList 方法将其转换成线程安全的容器后再使用：
+
+```
+List<String> synchronizedList = Collections.synchronizedList(list);
+synchronizedList.add("aaa");
+synchronizedList.add("bbb");
+
+for (int i = 0; i < synchronizedList.size(); i++) {
+    System.out.println(synchronizedList.get(i));
+}
+```
 
 ## Iterator迭代器
 
