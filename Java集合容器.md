@@ -35,6 +35,10 @@ List：一个有序（元素存入集合的顺序和取出的顺序一致）容�
 
 动态扩容默认增加50%。
 
+### 底层数组加上了transient修饰
+
+
+
 ## Vector
 
 Object数组；比arraylist多了个同步化机制（线程安全），使用了 Synchronized 来实现线程同步，效率较低。
