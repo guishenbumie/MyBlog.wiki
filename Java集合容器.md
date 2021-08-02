@@ -113,9 +113,31 @@ Collections 框架中提供了一个 RandomAccess 接口，用来标记 List 实
 
 Set：一个无序（存入和取出顺序有可能不一致）容器，不可以存储重复元素，只允许存入一个null元素，必须保证元素唯一性。
 
+set不能循环只能用迭代，因为他无序，无法用下标来取得想要的值。
+
+检索元素效率低下，删除和插入效率高，插入和删除不会引起元素位置改变。
+
 ## HashSet
 
-无序，唯一；基于 HashMap 实现的，底层采用 HashMap 来保存元素
+无序，唯一；基于 HashMap 实现的，底层采用 HashMap 来保存元素。
+
+HashSet的值存放于HashMap的key上，HashMap的value统一为PRESENT，因此 HashSet 的实现比较简单，相关 HashSet 的操作，基本上都是直接调用底层 HashMap 的相关方法来完成，HashSet 不允许重复的值。
+
+向HashSet 中add ()元素时，判断元素是否存在的依据，不仅要比较hash值，同时还要结合equles 方法比较。HashSet 中的add ()方法会使用HashMap 的put()方法。（HashMap 比较key是否相等是先比较hashcode 再比较equals ）
+
+```
+private static final Object PRESENT = new Object();
+private transient HashMap<E,Object> map;
+
+public HashSet() {
+    map = new HashMap<>();
+}
+
+public boolean add(E e) {
+    // 调用HashMap的put方法,PRESENT是一个至始至终都相同的虚值
+	return map.put(e, PRESENT)==null;
+}
+```
 
 ## LinkedHashSet
 
