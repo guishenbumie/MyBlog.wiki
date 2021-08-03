@@ -84,3 +84,45 @@ volatile 关键字来保证可见性和禁止指令重排。 volatile 提供 hap
 volatile 的一个重要作用就是和 CAS 结合，保证了原子性（java.util.concurrent.atomic 包下的类）
 
 volatile 常用于多线程环境下的单次操作(单次读或者单次写)。
+
+### volatile和atomic
+
+volatile 变量可以确保先行关系，即写操作会发生在后续的读操作之前, 但它并不能保证原子性。例如用 volatile 修饰 count 变量，那么 count++ 操作就不是原子性的。
+
+而 AtomicInteger 类提供的 atomic 方法可以让这种操作具有原子性如getAndIncrement()方法会原子性的进行增量操作把当前值加一，其它数据类型和引用变量也可以进行相似操作。
+
+### volatile和原子性
+
+关键字volatile的主要作用是使变量在多个线程间可见，但无法保证原子性，对于多个线程访问同一个实例变量需要加锁进行同步。
+
+虽然volatile只能保证可见性不能保证原子性，但用volatile修饰long和double可以保证其操作原子性。
+
+### volatile和synchronized区别
+
+synchronized 表示只有一个线程可以获取作用对象的锁，执行代码，阻塞其他线程。
+
+volatile 表示变量在 CPU 的寄存器中是不确定的，必须从主存中读取。保证多线程环境下变量的可见性；禁止指令重排序。
+
+volatile 是变量修饰符；synchronized 可以修饰类、方法、变量。
+
+volatile 仅能实现变量的修改可见性，不能保证原子性；而 synchronized 则可以保证变量的修改可见性和原子性。
+
+volatile 不会造成线程的阻塞；synchronized 可能会造成线程的阻塞。
+
+volatile标记的变量不会被编译器优化；synchronized标记的变量可以被编译器优化。
+
+volatile关键字是线程同步的轻量级实现，所以volatile性能肯定比synchronized关键字要好。但是volatile关键字只能用于变量而synchronized关键字可以修饰方法以及代码块。synchronized关键字在JavaSE1.6之后进行了主要包括为了减少获得锁和释放锁带来的性能消耗而引入的偏向锁和轻量级锁以及其它各种优化之后执行效率有了显著提升，实际开发中使用 synchronized 关键字的场景还是更多一些。
+
+## final
+
+不可变对象(Immutable Objects)即对象一旦被创建它的状态（对象的数据，也即对象属性值）就不能改变
+
+不可变对象的类即为不可变类(Immutable Class)。Java 平台类库中包含许多不可变类，如 String、基本类型的包装类、BigInteger 和 BigDecimal 等。
+
+只有满足如下状态，一个对象才是不可变的；
+
+它的状态不能在创建后再被修改；
+
+所有域都是 final 类型；并且，它被正确创建（创建期间没有发生 this 引用的逸出）。
+
+不可变对象保证了对象的内存可见性，对不可变对象的读取不需要进行额外的同步手段，提升了代码执行效率。
