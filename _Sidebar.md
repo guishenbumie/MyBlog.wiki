@@ -27,6 +27,7 @@
     * [Java基本知识](https://github.com/guishenbumie/MyBlog/wiki/Java基本知识)
     * [Java面向对象](https://github.com/guishenbumie/MyBlog/wiki/Java面向对象)
     * [Java集合容器](https://github.com/guishenbumie/MyBlog/wiki/Java集合容器)
+    * [Java异常](https://github.com/guishenbumie/MyBlog/wiki/Java异常)
 * 并发
 * JVM
 * Netty
