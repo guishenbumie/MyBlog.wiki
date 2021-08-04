@@ -130,4 +130,5 @@
     * [bitmap](https://github.com/guishenbumie/MyBlog/wiki/bitmap)
     * [限流器](https://github.com/guishenbumie/MyBlog/wiki/限流器)
     * [SSO](https://github.com/guishenbumie/MyBlog/wiki/SSO)
+    * [网站访问慢优化](https://github.com/guishenbumie/MyBlog/wiki/网站访问慢优化)
     
