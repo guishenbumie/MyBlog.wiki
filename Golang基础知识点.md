@@ -80,3 +80,30 @@ Go运行的时候包涵一个自己的调度器，这个调度器使用一个称
 
 ## defer
 
+
+### defer执行顺序
+
+defer使用栈，先进后出
+
+```
+package main
+import("fmt") 
+func main() {
+    defer_call()
+}
+func defer_call() {
+    defer func() {
+        fmt.Print("打印前")
+    }()
+    defer func() {
+        fmt.Print("打印中")
+    }() 
+    defer func() {
+        fmt.Print("打印后")
+    }() 
+    panic("触发异常")
+}
+
+//输出：打印后打印中打印前panic: 触发异常
+```
+
