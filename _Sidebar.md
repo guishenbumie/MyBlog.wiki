@@ -102,6 +102,7 @@
 * Redis
     * [Redis基础](https://github.com/guishenbumie/MyBlog/wiki/Redis基础)
     * [Redis知识点和使用场景](https://github.com/guishenbumie/MyBlog/wiki/redis知识点和使用场景)
+    * [Redis集群和分区](https://github.com/guishenbumie/MyBlog/wiki/Redis集群和分区)
     * [Redis事务](https://github.com/guishenbumie/MyBlog/wiki/Redis事务)
     * [Redis的过期策略和淘汰策略](https://github.com/guishenbumie/MyBlog/wiki/Redis的过期策略和淘汰策略)
 
