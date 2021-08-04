@@ -2,6 +2,17 @@ https://geektutu.com/post/qa-golang.html
 
 ## go中的值类型和引用类型
 
+指针用来保存变量的地址。
+
+```
+var x =  5
+var p *int = &x
+fmt.Printf("x = %d",  *p) // x 可以用 *p 访问
+
+* 运算符，也称为解引用运算符，用于访问地址中的值。
+＆运算符，也称为地址运算符，用于返回变量的地址。
+```
+
 ### 值类型
 
 int，float，bool，string，struct和array.
@@ -78,32 +89,173 @@ Go运行的时候包涵一个自己的调度器，这个调度器使用一个称
 
 **goroutine没有一个特定的标识。**
 
-## defer
+### 协程泄漏
 
+协程泄露是指协程创建后，长时间得不到释放，并且还在不断地创建新的协程，最终导致内存耗尽，程序崩溃。常见的导致协程泄露的场景有以下几种：
 
-### defer执行顺序
+（1）缺少接收器，导致发送阻塞
 
-defer使用栈，先进后出
+（2）缺少发送器，导致接收阻塞
+
+（3）死锁
+
+（4）无限循环
+
+## 字符串
+
+Go 语言中，字符串是只读的，也就意味着每次修改操作都会创建一个新的字符串。如果需要拼接多次，应使用 strings.Builder，最小化内存拷贝次数。
 
 ```
-package main
-import("fmt") 
+var str strings.Builder
+for i := 0; i < 1000; i++ {
+    str.WriteString("a")
+}
+fmt.Println(str.String())
+```
+
+### 判断两个字符串切片是否相等
+
+go 语言中可以使用反射 reflect.DeepEqual(a, b) 判断 a、b 两个切片是否相等，但是通常不推荐这么做，使用反射非常影响性能。
+
+通常采用的方式如下，遍历比较切片中的每一个元素（注意处理越界的情况）。
+
+```
+func StringSliceEqualBCE(a, b []string) bool {
+    if len(a) != len(b) {
+        return false
+    }
+
+    if (a == nil) != (b == nil) {
+        return false
+    }
+
+    b = b[:len(a)]
+    for i, v := range a {
+        if v != b[i] {
+            return false
+        }
+    }
+
+    return true
+}
+```
+
+## rune 类型
+
+ASCII 码只需要 7 bit 就可以完整地表示，但只能表示英文字母在内的128个字符，为了表示世界上大部分的文字系统，发明了 Unicode， 它是ASCII的超集，包含世界上书写系统中存在的所有字符，并为每个代码分配一个标准编号（称为Unicode CodePoint），在 Go 语言中称之为 rune，是 int32 类型的别名。
+
+Go 语言中，字符串的底层表示是 byte (8 bit) 序列，而非 rune (32 bit) 序列。例如下面的例子中 语 和 言 使用 UTF-8 编码后各占 3 个 byte，因此 len("Go语言") 等于 8，当然我们也可以将字符串转换为 rune 序列。
+
+```
+fmt.Println(len("Go语言")) // 8
+fmt.Println(len([]rune("Go语言"))) // 4
+```
+
+## 空struct{}
+
+使用空结构体 struct{} 可以节省内存，一般作为占位符使用，表明这里并不需要一个值。
+
+```
+fmt.Println(unsafe.Sizeof(struct{}{})) // 0
+```
+
+比如使用 map 表示集合时，只关注 key，value 可以使用 struct{} 作为占位符。如果使用其他类型作为占位符，例如 int，bool，不仅浪费了内存，而且容易引起歧义。
+
+```
+type Set map[string]struct{}
+
 func main() {
-    defer_call()
-}
-func defer_call() {
-    defer func() {
-        fmt.Print("打印前")
-    }()
-    defer func() {
-        fmt.Print("打印中")
-    }() 
-    defer func() {
-        fmt.Print("打印后")
-    }() 
-    panic("触发异常")
-}
+	set := make(Set)
 
-//输出：打印后打印中打印前panic: 触发异常
+	for _, item := range []string{"A", "A", "B", "C"} {
+		set[item] = struct{}{}
+	}
+	fmt.Println(len(set)) // 3
+	if _, ok := set["A"]; ok {
+		fmt.Println("A exists") // A exists
+	}
+}
 ```
 
+再比如，使用信道(channel)控制并发时，我们只是需要一个信号，但并不需要传递值，这个时候，也可以使用 struct{} 代替。
+
+```
+func main() {
+	ch := make(chan struct{}, 1)
+	go func() {
+		<-ch
+		// do something
+	}()
+	ch <- struct{}{}
+	// ...
+}
+```
+
+再比如，声明只包含方法的结构体。
+
+```
+type Lamp struct{}
+
+func (l Lamp) On() {
+        println("On")
+
+}
+func (l Lamp) Off() {
+        println("Off")
+}
+```
+
+## init的顺序
+
+init() 函数是 Go 程序初始化的一部分。Go 程序初始化先于 main 函数，由 runtime 初始化每个导入的包，初始化顺序不是按照从上到下的导入顺序，而是按照解析的依赖关系，没有依赖的包最先初始化。
+
+每个包首先初始化包作用域的常量和变量（常量优先于变量），然后执行包的 init() 函数。同一个包，甚至是同一个源文件可以有多个 init() 函数。init() 函数没有入参和返回值，不能被其他函数调用，同一个包内多个 init() 函数的执行顺序不作保证。
+
+一句话总结： import –> const –> var –> init() –> main()
+
+## 局部变量分配在栈上还是堆上
+
+由编译器决定。Go 语言编译器会自动决定把一个变量放在栈还是放在堆，编译器会做逃逸分析(escape analysis)，当发现变量的作用域没有超出函数范围，就可以在栈上，反之则必须分配在堆上。
+
+```
+func foo() *int {
+	v := 11
+	return &v
+}
+
+func main() {
+	m := foo()
+	println(*m) // 11
+}
+```
+
+foo() 函数中，如果 v 分配在栈上，foo 函数返回时，&v 就不存在了，但是这段函数是能够正常运行的。Go 编译器发现 v 的引用脱离了 foo 的作用域，会将其分配在堆上。因此，main 函数中仍能够正常访问该值
+
+## interface
+
+Go 语言中，interface 的内部实现包含了 2 个字段，类型 T 和 值 V
+
+interface 可以使用 == 或 != 比较。2 个 interface 相等有以下 2 种情况
+
+(1)两个 interface 均等于 nil（此时 V 和 T 都处于 unset 状态）
+
+(2)类型 T 相同，且对应的值 V 相等。
+
+```
+type Stu struct {
+	Name string
+}
+
+type StuInt interface{}
+
+func main() {
+	var stu1, stu2 StuInt = &Stu{"Tom"}, &Stu{"Tom"}
+	var stu3, stu4 StuInt = Stu{"Tom"}, Stu{"Tom"}
+	fmt.Println(stu1 == stu2) // false
+	fmt.Println(stu3 == stu4) // true
+}
+```
+
+stu1 和 stu2 对应的类型是 *Stu，值是 Stu 结构体的地址，两个地址不同，因此结果为 false。
+
+stu3 和 stu4 对应的类型是 Stu，值是 Stu 结构体，且各字段相等，因此结果为 true。
