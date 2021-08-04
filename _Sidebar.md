@@ -1,5 +1,6 @@
 ## Golang
 * 基本知识
+    * [Golang基础知识点](https://github.com/guishenbumie/MyBlog/wiki/Golang基础知识点)
     * [Effective go总结](https://github.com/guishenbumie/MyBlog/wiki/Effective-go总结)
     * [Golang测试](https://github.com/guishenbumie/MyBlog/wiki/Goland测试)
     * [Golang GC简介](https://github.com/guishenbumie/MyBlog/wiki/Golang-GC简介)
