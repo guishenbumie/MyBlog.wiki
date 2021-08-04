@@ -1,4 +1,74 @@
-## defer执行顺序
+## 常量与变量
+
+```
+func main() {
+	const (
+		a, b = "golang", 100
+		d, e
+		f bool = true
+		g
+	)
+	fmt.Println(d, e, g)
+}
+```
+
+输出：
+
+```
+golang
+100
+true
+```
+
+在同一个 const group 中，如果常量定义与前一行的定义一致，则可以省略类型和值。编译时，会按照前一行的定义自动补全
+
+
+```
+func main() {
+	const N = 100
+	var x int = N
+
+	const M int32 = 100
+	var y int = M
+	fmt.Println(x, y)
+}
+```
+
+编译失败：cannot use M (type int32) as type int in assignment
+
+Go 语言中，常量分为无类型常量和有类型常量两种，const N = 100，属于无类型常量，赋值给其他变量时，如果字面量能够转换为对应类型的变量，则赋值成功，例如，var x int = N。但是对于有类型的常量 const M int32 = 100，赋值给其他变量时，需要类型匹配才能成功，所以显示地类型转换：
+
+var y int = int(M)
+
+
+```
+func main() {
+	var a int8 = -1
+	var b int8 = -128 / a
+	fmt.Println(b)
+}
+```
+
+输出：-128
+
+int8 能表示的数字的范围是 [-2^7, 2^7-1]，即 [-128, 127]。-128 是无类型常量，转换为 int8，再除以变量 -1，结果为 128，常量除以变量，结果是一个变量。变量转换时允许溢出，符号位变为1，转为补码后恰好等于 -128。
+
+对于有符号整型，最高位是是符号位，计算机用补码表示负数。补码 = 原码取反加一。
+
+
+```
+func main() {
+	const a int8 = -1
+	var b int8 = -128 / a
+	fmt.Println(b)
+}
+```
+
+编译失败：constant 128 overflows int8
+
+-128 和 a 都是常量，在编译时求值，-128 / a = 128，两个常量相除，结果也是一个常量，常量类型转换时不允许溢出，因而编译失败。
+
+## defer
 
 defer使用栈，先进后出
 
@@ -52,6 +122,62 @@ func main() {
 ```
 
 这道题类似第1题需要注意到defer执行顺序和值传递 index:1肯定是最后执行的，但是index:1的第三个参数是一个函数，所以最先被调用calc("10",1,2)==>10,1,2,3 执行index:2时,与之前一样，需要先调用calc("20",0,2)==>20,0,2,2 执行到b=1时候开始调用，index:2==>calc("2",0,2)==>2,0,2,2 最后执行index:1==>calc("1",1,3)==>1,1,3,4
+
+
+```
+type T struct{}
+
+func (t T) f(n int) T {
+	fmt.Print(n)
+	return t
+}
+
+func main() {
+	var t T
+	defer t.f(1).f(2)
+	fmt.Print(3)
+}
+```
+
+输出：132
+
+defer 延迟调用时，需要保存函数指针和参数，因此链式调用的情况下，除了最后一个函数/方法外的函数/方法都会在调用时直接执行。也就是说 t.f(1) 直接执行，然后执行 fmt.Print(3)，最后函数返回时再执行 .f(2)，因此输出是 132。
+
+```
+func main() {
+	n := 1
+	defer func() {
+		fmt.Println(n)
+	}()
+	n += 100
+}
+```
+
+输出：101
+
+匿名函数没有通过传参的方式将 n 传入，因此匿名函数内的 n 和函数外部的 n 是同一个，延迟执行时，已经被改变为 101。
+
+
+```
+func main() {
+	n := 1
+	if n == 1 {
+		defer fmt.Println(n)
+		n += 100
+	}
+	fmt.Println(n)
+}
+```
+
+输出：
+
+```
+101
+1
+```
+
+先打印 101，再打印 1。defer 的作用域是函数，而不是代码块，因此 if 语句退出时，defer 不会执行，而是等 101 打印后，整个函数返回时，才会执行。
+
 ## foreach
 
 以下代码有什么问题
