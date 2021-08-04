@@ -28,6 +28,7 @@
     * [Java面向对象](https://github.com/guishenbumie/MyBlog/wiki/Java面向对象)
     * [Java集合容器](https://github.com/guishenbumie/MyBlog/wiki/Java集合容器)
     * [Java异常](https://github.com/guishenbumie/MyBlog/wiki/Java异常)
+    * [设计模式](https://github.com/guishenbumie/MyBlog/wiki/设计模式)
 * 并发
     * [Java并发基本知识](https://github.com/guishenbumie/MyBlog/wiki/Java并发基本知识)
     * [Java并发关键字](https://github.com/guishenbumie/MyBlog/wiki/Java并发关键字)
