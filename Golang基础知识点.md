@@ -65,6 +65,24 @@ var array = [5]int{1,2,3,4,5}
 var slice []type = make([]type, len)
 ```
 
+slice的结构体由3部分构成，Pointer 是指向一个数组的指针，len 代表当前切片的长度，cap 是当前切片的容量。cap 总是大于等于 len 的。
+
+```
+type slice struct {
+	array unsafe.Pointer
+	len   int
+	cap   int
+}
+```
+
+对slice进行append等操作时，可能会造成slice的自动扩容。append的实现只是简单的在内存中将旧slice复制给新slice
+
+其扩容时的大小增长规则是：
+
+如果切片的容量小于1024个元素，那么扩容的时候slice的cap就翻番，乘以2；一旦元素个数超过1024个元素，增长因子就变成1.25，即每次增加原来容量的四分之一。
+
+如果扩容之后，还没有触及原数组的容量，那么，切片中的指针指向的位置，就还是原数组，如果扩容之后，超过了原数组的容量，那么，Go就会开辟一块新的内存，把原来的值拷贝过来，这种情况丝毫不会影响到原数组。
+
 ## 协程
 
 协程和线程都可以实现程序的并发执行；
@@ -145,6 +163,114 @@ G对象（goroutine）：所说的协程，为用户级的轻量级线程，每�
 从上图中可以看到，有2个物理线程M，每一个M都拥有一个处理器P，每一个也都有一个正在运行的goroutine。P的数量可以通过GOMAXPROCS()来设置，它其实也就代表了真正的并发度，即有多少个goroutine可以同时运行。
 
 图中灰色的那些goroutine并没有运行，而是出于ready的就绪态，正在等待被调度。P维护着这个队列（称之为runqueue），Go语言里，启动一个goroutine很容易：go function 就行，所以每有一个go语句被执行，runqueue队列就在其末尾加入一个goroutine，在下一个调度点，就从runqueue中取出（如何决定取哪个goroutine？）一个goroutine执行。
+
+### goroutine优雅退出
+
+(1)使用for-range退出
+
+for-range是使用频率很高的结构，常用它来遍历数据，range能够感知channel的关闭，当channel被发送数据的协程关闭时，range就会结束，接着退出for循环。它在并发中的使用场景是：当协程只从1个channel读取数据，然后进行处理，处理后协程退出。
+
+```
+go func(in <-chan int) {
+    // Using for-range to exit goroutine
+    // range has the ability to detect the close/end of a channel
+    for x := range in {
+        fmt.Printf("Process %d\n", x)
+    }
+}(in)
+```
+
+(2)使用select case ,ok退出
+
+for-select也是使用频率很高的结构，select提供了多路复用的能力，所以for-select可以让函数具有持续多路处理多个channel的能力。
+
+但select没有感知channel的关闭，这引出了2个问题：
+
+a.继续在关闭的通道上写，将会panic。
+
+b.继续在关闭的通道上读，会读到通道传输数据类型的零值，如果是指针类型，读到nil，继续处理还会产生nil。
+
+a解决方案：
+
+通道只由发送方关闭，接收方不可关闭，即某个写通道只由使用该select的协程关闭，select中就不存在继续在关闭的通道上写数据的问题。
+
+b解决方案：
+
+可以使用,ok来检测通道的关闭
+
+如果某个通道关闭后，需要退出协程，直接return即可
+
+```
+go func() {
+	// in for-select using ok to exit goroutine
+	for {
+		select {
+		case x, ok := <-in:
+			if !ok {
+				return
+			}
+			fmt.Printf("Process %d\n", x)
+			processedCnt++
+		case <-t.C:
+			fmt.Printf("Working, processedCnt = %d\n", processedCnt)
+		}
+	}
+}()
+```
+
+如果某个通道关闭了，不再处理该通道，而是继续处理其他case，退出是等待所有的可读通道关闭。我们需要使用select的一个特征：select不会在nil的通道上进行等待。这种情况，把只读通道设置为nil即可解决。
+
+```
+go func() {
+	// in for-select using ok to exit goroutine
+	for {
+		select {
+		case x, ok := <-in1:
+			if !ok {
+				in1 = nil
+			}
+			// Process
+		case y, ok := <-in2:
+			if !ok {
+				in2 = nil
+			}
+			// Process
+		case <-t.C:
+			fmt.Printf("Working, processedCnt = %d\n", processedCnt)
+		}
+
+		// If both in channel are closed, goroutine exit
+		if in1 == nil && in2 == nil {
+			return
+		}
+	}
+}()
+```
+
+(3)使用退出通道退出
+
+接收的协程要退出了，如果它直接退出，不告知发送协程，发送协程将阻塞。启动了一个工作协程处理数据，如何通知它退出？
+
+使用一个专门的通道，发送退出的信号，协程入参包含一个停止通道stopCh，当stopCh被关闭，case <-stopCh会执行，直接返回即可。当我启动了100个worker时，只要main()执行关闭stopCh，每一个worker都会都到信号，进而关闭。如果main()向stopCh发送100个数据，这种就低效了。
+
+```
+func worker(stopCh <-chan struct{}) {
+	go func() {
+		defer fmt.Println("worker exit")
+		// Using stop channel explicit exit
+		for {
+			select {
+			case <-stopCh:
+				fmt.Println("Recv stop signal")
+				return
+			case <-t.C:
+				fmt.Println("Working .")
+			}
+		}
+	}()
+	return
+}
+```
 
 ## 字符串
 
@@ -417,10 +543,34 @@ Channel是异步进行的, channel存在3种状态：
 
 在Go 1.7 以后引进的强大的Context上下文，实现并发控制。包括一个程序的运行环境、现场和快照等。每个程序要运行时，都需要知道当前程序的运行状态，通常Go 将这些封装在一个 Context 里，再将它传给要执行的 goroutine 。context 包主要是用来处理多个 goroutine 之间共享数据，及多个 goroutine 的管理。
 
-Context 对象是线程安全的，你可以把一个 Context 对象传递给任意个数的 gorotuine，对它执行取消操作时，所有 goroutine 都会接收到取消信号。
+Context 对象是线程安全的，你可以把一个 Context 对象传递给任意个数的 gorotuine，对它执行取消操作时，所有 goroutine 都会接收到取消信号。通常我们需要在goroutine中新创建一个上下文的context,原因是:如果直接传递外部context到协层中,一个请求可能在主函数中已经结束,在goroutine中如果还没有结束的话,会直接导致goroutine中的运行的被取消.
 
 一个 Context 不能拥有 Cancel 方法，同时我们也只能 Done channel 接收数据。其中的原因是一致的：接收取消信号的函数和发送信号的函数通常不是一个。
 
 典型的场景是：父操作为子操作操作启动 goroutine，子操作也就不能取消父操作。
 
+Context 包，专门用来简化 对于处理单个请求的多个 goroutine 之间与请求域的数据、取消信号、截止时间等相关操作，这些操作可能涉及多个 API 调用。
 
+Context 使用原则:
+
+（1）不要把Context放在结构体中，要以参数的方式传递。
+
+（2）以Context作为参数的函数方法，应该把Context作为第一个参数，放在第一位。
+
+（3）给一个函数方法传递Context的时候，不要传递nil，如果不知道传递什么，就使用context.TODO。
+
+（4）Context的Value相关方法应该传递必须的数据，不要什么数据都使用这个传递。
+
+（5）Context是线程安全的，可以放心的在多个goroutine中传递。
+
+## select
+
+Golang 的 select 机制可以理解为是在语言层面实现了和 select, poll, epoll 相似的功能：监听多个描述符的读/写等事件，一旦某个描述符就绪（一般是读或者写事件发生了），就能够将发生的事件通知给关心的应用程序去处理该事件。 
+
+golang 的 select 机制是，监听多个channel，每一个 case 是一个事件，可以是读事件也可以是写事件，随机选择一个执行，可以设置default，它的作用是：当监听的多个事件都阻塞住会执行default的逻辑。
+
+## WaitGroup
+
+WaitGroup，就是用来等待一组操作完成的。WaitGroup内部实现了一个计数器，用来记录未完成的操作个数.
+
+它提供了三个方法，Add()用来添加计数。Done()用来在操作结束时调用，使计数减一。Wait()用来等待所有的操作结束，即计数变为0，该函数会在计数不为0时等待，在计数为0时立即返回。
