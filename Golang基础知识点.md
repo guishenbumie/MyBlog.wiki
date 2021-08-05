@@ -134,6 +134,18 @@ G对象（goroutine）：所说的协程，为用户级的轻量级线程，每�
 
 在单核情况下，所有Goroutine运行在同一个线程（M0）中，每一个线程维护一个上下文（P），任何时刻，一个上下文中只有一个Goroutine，其他Goroutine在runqueue中等待。一个Goroutine运行完自己的时间片后，让出上下文，自己回到runqueue中；当正在运行的G0阻塞的时候（可以需要IO），会再创建一个线程（M1），P转到新的线程中去运行。当M0返回时，它会尝试从其他线程中“偷”一个上下文过来，如果没有偷到，会把Goroutine放到 Global runqueue中去，然后把自己放入线程缓存中。上下文会定时检查 Global runqueue。
 
+### GPM调度
+
+新创建的Goroutine会先存放在Global全局队列中，等待Go调度器进行调度，随后Goroutine被分配给其中的一个逻辑处理器P，并放到这个逻辑处理器对应的Local本地运行队列中，最终等待被逻辑处理器P执行即可。
+
+在M与P绑定后，M会不断从P的Local队列中无锁地取出G，并切换到G的堆栈执行，当P的Local队列中没有G时，再从Global队列中获取一个G，当Global队列中也没有待运行的G时，则尝试从其它的P窃取部分G来执行相当于P之间的负载均衡。
+
+![](https://b3logfile.com/file/2021/04/65-9012abf2.jpg?imageView2/2/w/1280/format/jpg/interlace/1/q/100)
+
+从上图中可以看到，有2个物理线程M，每一个M都拥有一个处理器P，每一个也都有一个正在运行的goroutine。P的数量可以通过GOMAXPROCS()来设置，它其实也就代表了真正的并发度，即有多少个goroutine可以同时运行。
+
+图中灰色的那些goroutine并没有运行，而是出于ready的就绪态，正在等待被调度。P维护着这个队列（称之为runqueue），Go语言里，启动一个goroutine很容易：go function 就行，所以每有一个go语句被执行，runqueue队列就在其末尾加入一个goroutine，在下一个调度点，就从runqueue中取出（如何决定取哪个goroutine？）一个goroutine执行。
+
 ## 字符串
 
 Go 语言中，字符串是只读的，也就意味着每次修改操作都会创建一个新的字符串。如果需要拼接多次，应使用 strings.Builder，最小化内存拷贝次数。
@@ -301,6 +313,76 @@ stu3 和 stu4 对应的类型是 Stu，值是 Stu 结构体，且各字段相等
 
 3. 通过原子性操作进行
 
+### 锁
+
+**互斥锁**
+
+Go并发程序对共享资源进行访问控制的主要手段，由标准库代码包中sync中的Mutex结构体表示。
+
+```
+// Mutex 是互斥锁， 零值是解锁的互斥锁， 首次使用后不得复制互斥锁。
+type Mutex struct {
+    state int32
+    sema  uint32
+}
+```
+
+使用
+
+```
+var mutex sync.Mutex
+func Write()  {
+   mutex.Lock()
+   defer mutex.Unlock()
+}
+```
+
+**读写锁**
+
+读写锁是针对读写操作的互斥锁，可以分别针对读操作与写操作进行锁定和解锁操作 。
+
+读写锁的访问控制规则如下：
+
+① 多个写操作之间是互斥的
+
+② 写操作与读操作之间也是互斥的
+
+③ 多个读操作之间不是互斥的
+
+```
+// RWMutex是一个读/写互斥锁，可以由任意数量的读操作或单个写操作持有。
+// RWMutex的零值是未锁定的互斥锁。
+// 首次使用后，不得复制RWMutex。
+// 如果goroutine持有RWMutex进行读取而另一个goroutine可能会调用Lock，那么在释放初始读锁之前，goroutine不应该期望能够获取读锁定。 
+// 特别是，这种禁止递归读锁定。 这是为了确保锁最终变得可用; 阻止的锁定会阻止新读操作获取锁定。
+type RWMutex struct {
+     w           Mutex  //如果有待处理的写操作就持有
+     writerSem   uint32 // 写操作等待读操作完成的信号量
+     readerSem   uint32 //读操作等待写操作完成的信号量
+     readerCount int32  // 待处理的读操作数量
+     readerWait  int32  // number of departing readers
+}
+```
+
+**sync.Map的安全的锁**
+
+golang中的sync.Map是并发安全的，其实也就是sync包中golang自定义的一个名叫Map的结构体。
+
+```
+type Map struct {
+ // 该锁用来保护dirty
+ mu Mutex
+ // 存读的数据，因为是atomic.value类型，只读类型，所以它的读是并发安全的
+ read atomic.Value // readOnly
+ //包含最新的写入的数据，并且在写的时候，会把read 中未被删除的数据拷贝到该dirty中，因为是普通的map存在并发安全问题，需要用到上面的mu字段。
+ dirty map[interface{}]*entry
+ // 从read读数据的时候，会将该字段+1，当等于len（dirty）的时候，会将dirty拷贝到read中（从而提升读的性能）。
+ misses int
+}
+```
+
+为了提升性能，load、delete、store等操作尽量使用只读的read；为了提高read的key击中概率，采用动态调整，将dirty数据提升为read；对于数据的删除，采用延迟标记删除法，只有在提升dirty的时候才删除。
+
 ## channel
 
 通信顺序过程（communicating sequential processes，CSP）是一种描述并发系统中交互模式的正式语言，不同于传统的多线程通过共享内存来通信，CSP讲究的是“以通信的方式来共享内存”。一个实体通过将消息发送到channel 中，然后又监听这个 channel 的实体处理，两个实体之间是匿名的，这个就实现实体中间的解耦，其中 channel 是同步的一个消息被发送到 channel 中，最终是一定要被另外的实体消费掉的，在实现原理上其实类似一个阻塞的消息队列。Channel也可以理解是一个先进先出的队列，通过管道进行通信。
@@ -312,6 +394,24 @@ Golang的Channel,发送一个数据到Channel和从Channel接收一个数据都�
 channel无缓冲时，发送阻塞直到数据被接收，接收阻塞直到读到数据。无缓冲的channel由于没有缓冲发送和接收需要同步
 
 channel有缓冲时，当缓冲满时发送阻塞，当缓冲空时接收阻塞。有缓冲channel不要求发送和接收操作同步
+
+### channel的状态
+
+Channel是异步进行的, channel存在3种状态：
+
+（1）nil，未初始化的状态，只进行了声明，或者手动赋值为nil
+
+（2）active，正常的channel，可读或者可写
+
+（3）closed，已关闭，千万不要误认为关闭channel后，channel的值是nil
+
+```
+操作       nil通道       非nil但已关闭       非nil且未关闭
+关闭       panic        panic             成功关闭
+发送数据    永久阻塞       panic             阻塞或者成功发送
+接收数据    永久阻塞      永不阻塞            阻塞或者成功接收
+
+```
 
 ## context
 
