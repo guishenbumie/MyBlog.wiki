@@ -431,6 +431,16 @@ stu1 和 stu2 对应的类型是 *Stu，值是 Stu 结构体的地址，两个�
 
 stu3 和 stu4 对应的类型是 Stu，值是 Stu 结构体，且各字段相等，因此结果为 true。
 
+## go源码sync包中经常用于同步操作的方式
+
+原子操作
+
+互斥锁
+
+读写锁
+
+waitgroup
+
 ## go的线程安全
 
 1. mutex锁
@@ -462,6 +472,43 @@ func Write()  {
    defer mutex.Unlock()
 }
 ```
+
+源码
+
+```
+func (m *Mutex) Lock() {
+	// Fast path: grab unlocked mutex.
+	if atomic.CompareAndSwapInt32(&m.state, 0, mutexLocked) {
+		if race.Enabled {
+			race.Acquire(unsafe.Pointer(m))
+		}
+		return
+	}
+	// Slow path (outlined so that the fast path can be inlined)
+	m.lockSlow()
+}
+```
+
+当锁的状态是 0 时，将 mutexLocked 位置成 1，如果互斥锁的状态不是 0 时就会调用 sync.Mutex.lockSlow 尝试通过自旋（Spinnig）等方式等待锁的释放。
+
+```
+func (m *Mutex) Unlock() {
+	if race.Enabled {
+		_ = m.state
+		race.Release(unsafe.Pointer(m))
+	}
+
+	// Fast path: drop lock bit.
+	new := atomic.AddInt32(&m.state, -mutexLocked)
+	if new != 0 {
+		// Outlined slow path to allow inlining the fast path.
+		// To hide unlockSlow during tracing we skip one extra frame when tracing GoUnblock.
+		m.unlockSlow(new)
+	}
+}
+```
+
+先使用 sync/atomic.AddInt32 函数快速解锁，如果该函数返回的新状态不等于 0，这段代码会调用sync.Mutex.unlockSlow 方法开始慢速解锁。sync.Mutex.unlockSlow 方法首先会校验锁状态的合法性, 如果当前互斥锁已经被解锁过了就会直接抛出异常 sync: unlock of unlocked mutex 中止当前程序。
 
 **读写锁**
 
