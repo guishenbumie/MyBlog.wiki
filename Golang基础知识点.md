@@ -510,6 +510,26 @@ func (m *Mutex) Unlock() {
 
 先使用 sync/atomic.AddInt32 函数快速解锁，如果该函数返回的新状态不等于 0，这段代码会调用sync.Mutex.unlockSlow 方法开始慢速解锁。sync.Mutex.unlockSlow 方法首先会校验锁状态的合法性, 如果当前互斥锁已经被解锁过了就会直接抛出异常 sync: unlock of unlocked mutex 中止当前程序。
 
+互斥锁的加锁过程比较复杂，它涉及自旋、信号量以及调度等概念：
+
+（1）如果互斥锁处于初始化状态，就会直接通过置位 mutexLocked 加锁；
+
+（2）如果互斥锁处于 mutexLocked 并且在普通模式下工作，就会进入自旋，执行 30 次 PAUSE 指令消耗 CPU 时间等待锁的释放；
+
+（3）如果当前 Goroutine 等待锁的时间超过了 1ms，互斥锁就会切换到饥饿模式；
+
+（4）互斥锁在正常情况下会通过runtime.sync_runtime_SemacquireMutex函数将尝试获取锁的 Goroutine 切换至休眠状态，等待锁的持有者唤醒当前 Goroutine；
+
+（5）如果当前 Goroutine 是互斥锁上的最后一个等待的协程或者等待的时间小于 1ms，当前 Goroutine 会将互斥锁切换回正常模式；
+
+互斥锁的解锁过程与之相比就比较简单，其代码行数不多、逻辑清晰，也比较容易理解：
+
+（1）当互斥锁已经被解锁时，那么调用sync.Mutex.Unlock 会直接抛出异常；
+
+（2）当互斥锁处于饥饿模式时，会直接将锁的所有权交给队列中的下一个等待者，等待者会负责设置mutexLocked 标志位；
+
+（3）当互斥锁处于普通模式时，如果没有 Goroutine 等待锁的释放或者已经有被唤醒的 Goroutine 获得了锁，就会直接返回；在其他情况下会通过sync.runtime_Semrelease 唤醒对应的 Goroutine.
+
 **读写锁**
 
 读写锁是针对读写操作的互斥锁，可以分别针对读操作与写操作进行锁定和解锁操作 。
@@ -624,3 +644,20 @@ WaitGroup，就是用来等待一组操作完成的。WaitGroup内部实现了�
 
 ## 逃逸分析
 
+### Go函数返回局部变量的指针是否安全
+
+在 Go 中是安全的，Go 编译器将会对每个局部变量进行逃逸分析。如果发现局部变量的作用域超出该函数，则不会将内存分配在栈上，而是分配在堆上
+
+## go的map
+
+底层使用 hash table，用链表来解决冲突 ，出现冲突时，不是每一个Key都申请一个结构通过链表串起来，而是以bmap为最小粒度挂载，一个bmap可以放8个kv。
+
+在哈希函数的选择上，会在程序启动时，检测 cpu 是否支持 aes，如果支持，则使用 aes hash，否则使用 memhash。
+
+## http包
+
+Golang中http包中处理 HTTP 请求主要跟两个东西相关：ServeMux 和 Handler。
+
+ServeMux 本质上是一个 HTTP 请求路由器（或者叫多路复用器，Multiplexor）。它把收到的请求与一组预先定义的 URL 路径列表做对比，然后在匹配到路径的时候调用关联的处理器（Handler）。
+
+处理器（Handler）负责输出HTTP响应的头和正文。任何满足了http.Handler接口的对象都可作为一个处理器。
