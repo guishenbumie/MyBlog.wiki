@@ -21,3 +21,9 @@ java hashmap的超级简单的讲解https://mp.weixin.qq.com/s?__biz=MzU1MDE4MzU
 https://crossoverjie.top/2018/01/08/Consistent-Hash/
 
 https://segmentfault.com/a/1190000021199728
+
+一致性hash和redis hash槽的区别
+
+1. redis hash槽并不是闭合的，它一共有16384个槽，使用CRC16算法计算key的hash值，与16384取模，确定数据在哪个槽中，从而找到所属的redis节点；一致性hash表示一个0到2^32的圆环，对数据计算hash后落到该圆环中，顺时针第一个节点为其所属服务。
+
+2.一致性hash是通过虚拟节点去避免服务节点宕机后数据转移造成的服务访问量激增、内存占用率过高、数据倾斜等问题，保证数据完整性和集群可用性的；而hash集群是使用主从节点的形式，主节点提供读写服务，从节点进行数据同步备份，当主节点出现故障后，从节点继续提供服务
